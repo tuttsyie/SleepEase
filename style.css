@@ -1,0 +1,40 @@
+/* SleepEase - Main Styling */
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #111936;
+    color: white;
+}
+header {
+    text-align: center;
+    padding: 30px 20px;
+}
+h1 {
+    color: #D8CCFF;
+}
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+}
+button {
+    background-color: #B8A5F5;
+    color: #111936;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:hover {
+    background-color: #D8CCFF;
+}
+.card {
+    background-color: #202B4D;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}

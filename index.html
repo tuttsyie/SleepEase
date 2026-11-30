@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SleepEase — Nocturnal Blue AI Sleep Wellness</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          },
+          colors: {
+            abyss: '#070B19',
+            midnight: '#0E152B',
+            cobaltCard: '#131D3A',
+            cobaltElev: '#182447',
+            iceBlue: '#E6EEFF',
+            slateBlue: '#8FA3C8',
+            skyGlow: '#38BDF8',
+            azure: '#60A5FA',
+            periwinkle: '#818CF8'
+          }
+        }
+      }
+    };
+ </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #050814;
+      color: #E6EEFF;
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .nocturnal-header {
+      background:
+        radial-gradient(circle at 50% 6%, rgba(56, 189, 248, 0.24) 0%, rgba(129, 140, 248, 0.16) 36%, rgba(14, 21, 43, 0.96) 76%, #070B19 100%);
+    }
+
+    .nocturnal-hero {
+      background:
+        radial-gradient(circle at 50% 24%, rgba(56, 189, 248, 0.22) 0%, rgba(96, 165, 250, 0.12) 42%, rgba(7, 11, 25, 0.98) 82%),
+        linear-gradient(180deg, #0D1630 0%, #070B19 100%);
+    }
+
+    .blue-glass-card {
+      background: linear-gradient(160deg, rgba(19, 29, 58, 0.92) 0%, rgba(14, 21, 43, 0.96) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.16);
+      box-shadow: 0 12px 30px -12px rgba(2, 6, 23, 0.85);
+    }
+
+    .blue-ai-card {
+      background: linear-gradient(145deg, rgba(24, 38, 78, 0.95) 0%, rgba(14, 21, 43, 0.97) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 14px 32px -14px rgba(56, 189, 248, 0.18);
+    }
+
+    .moon-glow {
+      filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.45)) drop-shadow(0 0 38px rgba(129, 140, 248, 0.28));
+    }
+
+    input[type="range"].blue-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(143, 163, 200, 0.22);
+      outline: none;
+    }
+input[type="range"].blue-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #38BDF8;
+      cursor: pointer;
+      border: 2px solid #070B19;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+    }
+
+    input[type="range"].blue-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #38BDF8;
+      cursor: pointer;
+      border: 2px solid #070B19;
+    }
+
+    @keyframes pulseDot {
+      0%, 80%, 100% {
+        transform: scale(0.65);
+        opacity: 0.45;
+      }
+      40% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    .typing-dot {
+      animation: pulseDot 1.35s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-4 selection:bg-[#38BDF8]/30 selection:text-white">
+
+  <!-- Mobile App Shell -->
+  <div id="app-shell" class="relative w-full max-w-[430px] h-[100dvh] sm:h-[860px] sm:max-h-[92dvh] bg-[#070B19] sm:rounded-[44px] sm:border-[6px] sm:border-[#1A274A] shadow-[0_28px_80px_rgba(0,0,0,0.88)] flex flex-col overflow-hidden">
+
+    <!-- Top Status / Privacy Bar -->
+    <div class="px-6 pt-3 pb-1.5 flex items-center justify-between text-[11px] font-semibold text-[#8FA3C8] select-none shrink-0 z-30 bg-[#070B19]/85 backdrop-blur-md">
+      <span id="status-clock">09:42 PM</span>
+      <div class="flex items-center gap-2">
+        <span id="privacy-status-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#131D3A] border border-[#60A5FA]/20 text-[10px] text-[#7DD3FC]">
+          <i data-lucide="shield" class="w-3 h-3"></i>
+          <span id="privacy-status-label">Unregistered Default</span>
+        </span>
+        <span class="inline-flex items-center gap-1 text-[#8FA3C8]">
+          <i data-lucide="moon" class="w-3.5 h-3.5 text-[#38BDF8]"></i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Floating Toast Banner (Non-blocking alternative to alert()) -->
+    <div id="toast-banner" class="pointer-events-none fixed sm:absolute top-12 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] opacity-0 -translate-y-2 transition-all duration-300">
+      <div class="rounded-2xl bg-[#182447]/95 backdrop-blur-xl border border-[#38BDF8]/40 px-4 py-2.5 text-xs font-medium text-[#E6EEFF] shadow-xl flex items-center gap-2.5">
+        <i data-lucide="sparkles" class="w-4 h-4 text-[#38BDF8] shrink-0"></i>
+        <span id="toast-message" class="leading-snug"></span>
+      </div>
+    </div>
+    <!-- ==================== ONBOARDING WELCOME SCREEN ==================== -->
+    <div id="onboarding-screen" class="absolute inset-0 z-40 flex flex-col justify-between nocturnal-hero text-[#E6EEFF] transition-all duration-500">
+      <div class="px-6 pt-12 flex items-center justify-between">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#131D3A]/90 border border-[#60A5FA]/20 text-[11px] text-[#7DD3FC]">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#38BDF8]"></i>
+          <span>Nighttime AI Sleep Studio</span>
+        </div>
+        <button type="button" onclick="openAuthGate('login')" class="text-[11px] font-semibold text-[#93C5FD] hover:text-white underline underline-offset-4">
+          Sign In
+        </button>
+      </div>
+
+      <!-- Center Celestial Blue Crescent & Stars -->
+      <div class="flex flex-col items-center justify-center my-auto px-6">
+        <div class="relative w-44 h-44 flex items-center justify-center moon-glow">
+          <svg viewBox="0 0 180 180" class="w-40 h-40">
+            <defs>
+              <linearGradient id="nocturnalMoonGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+                <stop offset="0%" stop-color="#7DD3FC" />
+                <stop offset="55%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#818CF8" />
+              </linearGradient>
+            </defs>
+            <path d="M114 34 A56 56 0 1 0 144 128 A44 44 0 1 1 114 34 Z" fill="url(#nocturnalMoonGrad)" />
+            <path d="M124 44 L128 56 L140 60 L128 64 L124 76 L120 64 L108 60 L120 56 Z" fill="#BAE6FD" />
+            <path d="M148 84 L150.5 91 L157.5 93.5 L150.5 96 L148 103 L145.5 96 L138.5 93.5 L145.5 91 Z" fill="#93C5FD" />
+          </svg>
+        </div>
+        <p id="onboarding-status-sub" class="text-xs text-[#8FA3C8] mt-2 tracking-wide">
+          Empty default state • Private per-email storage
+        </p>
+      </div>
+
+      <!-- Bottom Card -->
+      <div class="px-5 pb-8 z-10">
+        <div class="rounded-[30px] blue-glass-card p-6 text-center space-y-3">
+          <h1 class="font-display text-2xl font-bold text-[#E6EEFF] leading-snug">
+            Calm Nights in Deep Blue
+          </h1>
+          <p class="text-xs text-[#8FA3C8] leading-relaxed max-w-[295px] mx-auto">
+            Track sleep patterns, converse with an NLP sleep coach, unwind with guided breathing &amp; soundscapes, and keep your data private under your email.
+          </p>
+          <div class="pt-2 space-y-2">
+            <button type="button" onclick="openAuthGate('register')" class="w-full py-3.5 px-6 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#050814] font-display font-bold text-sm shadow-lg shadow-[#38BDF8]/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+              <span>Register Email &amp; Begin</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="continueWithoutEmail()" class="w-full py-2.5 px-4 rounded-full bg-[#182447] hover:bg-[#1F2F5B] border border-[#60A5FA]/20 text-[#93C5FD] font-display text-xs font-semibold transition">
+              Use Guest Session (Local Only)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EMAIL REGISTRATION & PRIVATE ACCOUNT GATE ==================== -->
+    <div id="auth-gate-screen" class="hidden absolute inset-0 z-50 flex flex-col justify-between nocturnal-header text-[#E6EEFF] overflow-y-auto no-scrollbar">
+      <div class="px-5 pt-4 flex items-center justify-between">
+        <button type="button" onclick="closeAuthGateToOnboarding()" class="w-9 h-9 rounded-full bg-[#131D3A] hover:bg-[#1B2850] border border-[#60A5FA]/20 flex items-center justify-center text-[#E6EEFF] transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0E152B]/90 border border-[#38BDF8]/30 text-[11px] text-[#7DD3FC] font-medium">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#38BDF8]"></i>
+          <span>Private Email Isolation</span>
+        </div>
+        <div class="w-9"></div>
+      </div>
+
+      <div class="px-5 py-4 my-auto space-y-4">
+        <div class="text-center space-y-1">
+          <h2 id="auth-gate-title" class="font-display text-xl font-bold text-[#E6EEFF]">Register Your Email</h2>
+          <p id="auth-gate-desc" class="text-xs text-[#8FA3C8] max-w-[310px] mx-auto leading-relaxed">
+            Starts with zero pre-filled sample data. Your sleep logs, diary, mood, and AI chat stay isolated to your email on this browser.
+          </p>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="p-1 rounded-full bg-[#0E152B] border border-[#60A5FA]/20 grid grid-cols-2 gap-1">
+          <button type="button" id="auth-tab-register" onclick="switchAuthGateTab('register')" class="py-2 rounded-full text-xs font-display font-bold bg-[#38BDF8] text-[#050814] transition">
+            Register Email
+          </button>
+          <button type="button" id="auth-tab-login" onclick="switchAuthGateTab('login')" class="py-2 rounded-full text-xs font-display font-bold text-[#8FA3C8] hover:text-white transition">
+            Sign In Email
+          </button>
+        </div>
+
+        <!-- Register Form -->
+        <form id="auth-register-form" onsubmit="handleEmailRegistration(event)" class="rounded-[28px] blue-glass-card p-5 space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-[#93C5FD] mb-1">Email Address <span class="text-[#38BDF8]">*</span></label>
+            <input id="reg-email" type="email" required autocomplete="email" placeholder="name@example.com" class="w-full rounded-2xl bg-[#070B19] px-3.5 py-2.5 text-xs text-[#E6EEFF] placeholder-[#5A6E96] border border-[#60A5FA]/20 focus:outline-none focus:border-[#38BDF8]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#93C5FD] mb-1">Display Name <span class="text-[#6B7FA6] font-normal">(optional)</span></label>
+            <input id="reg-name" type="text" placeholder="Your name or nickname" class="w-full rounded-2xl bg-[#070B19] px-3.5 py-2.5 text-xs text-[#E6EEFF] placeholder-[#5A6E96] border border-[#60A5FA]/20 focus:outline-none focus:border-[#38BDF8]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#93C5FD] mb-1">Privacy Passcode <span class="text-[#6B7FA6] font-normal">(optional 4–8 chars)</span></label>
+            <input id="reg-pin" type="password" minlength="4" maxlength="8" placeholder="Optional lock code" class="w-full rounded-2xl bg-[#070B19] px-3.5 py-2.5 text-xs text-[#E6EEFF] placeholder-[#5A6E96] border border-[#60A5FA]/20 focus:outline-none focus:border-[#38BDF8]" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#050814] font-display text-xs font-bold shadow-lg shadow-[#38BDF8]/20 transition">
+            Create Private Sleep Space
+          </button>
+        </form>
+       <!-- Sign In Form -->
+        <form id="auth-login-form" onsubmit="handleEmailSignIn(event)" class="hidden rounded-[28px] blue-glass-card p-5 space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-[#93C5FD] mb-1">Registered Email Address</label>
+            <input id="login-email" type="email" required autocomplete="email" oninput="updateLoginPinFieldVisibility()" placeholder="Enter registered email" class="w-full rounded-2xl bg-[#070B19] px-3.5 py-2.5 text-xs text-[#E6EEFF] placeholder-[#5A6E96] border border-[#60A5FA]/20 focus:outline-none focus:border-[#38BDF8]" />
+          </div>
+          <div id="login-pin-group" class="hidden">
+            <label class="block text-[11px] font-semibold text-[#93C5FD] mb-1">Privacy Passcode</label>
+            <input id="login-pin" type="password" maxlength="8" placeholder="Enter your passcode" class="w-full rounded-2xl bg-[#070B19] px-3.5 py-2.5 text-xs text-[#E6EEFF] placeholder-[#5A6E96] border border-[#60A5FA]/20 focus:outline-none focus:border-[#38BDF8]" />
+          </div>
+          <div id="known-emails-list" class="space-y-1.5"></div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#050814] font-display text-xs font-bold shadow-lg shadow-[#38BDF8]/20 transition">
+            Open Private Account
+          </button>
+        </form>
+      </div>
+
+      <div class="px-6 pb-5 text-center text-[10px] text-[#6B7FA6]">
+        No pre-loaded mock records • Stored per email in browser storage
+      </div>
+    </div>
+
+    <!-- ==================== SCROLLABLE MAIN WORKSPACE ==================== -->
+    <main id="main-scroll-area" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+      <!-- ==================== TAB 1: HOME & PROGRESS REPORT (Module 6 + Module 5) ==================== -->
+      <section id="tab-home" class="space-y-4">
+        <div class="nocturnal-header px-5 pt-3 pb-5 rounded-b-[34px] border-b border-[#60A5FA]/15">
+          <!-- Profile & Account Controls -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#38BDF8] to-[#818CF8] p-0.5 shrink-0">
+                <div class="w-full h-full rounded-full bg-[#0E152B] flex items-center justify-center text-sm">
+                  🌊
+                </div>
+              </div>
+              <div class="min-w-0">
+                <h2 id="home-user-name" class="font-display text-sm font-bold text-[#E6EEFF] truncate">Guest Session</h2>
+                <p id="home-user-email" class="text-[11px] text-[#8FA3C8] truncate">Register email for private account</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openReminderModal()" title="Smart Sleep Reminders" class="relative w-9 h-9 rounded-full bg-[#131D3A] hover:bg-[#1B2850] border border-[#60A5FA]/20 flex items-center justify-center text-[#93C5FD] transition">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="home-reminder-dot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+              </button>
+              <button type="button" onclick="openPrivacyAccountModal()" title="Email & Privacy Settings" class="w-9 h-9 rounded-full bg-[#131D3A] hover:bg-[#1B2850] border border-[#60A5FA]/20 flex items-center justify-center text-[#93C5FD] transition">
+                <i data-lucide="user-cog" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Module 6: Sleep Progress Report Period Switcher -->
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <h1 class="font-display text-lg font-bold text-[#E6EEFF]">Sleep Summary</h1>
+              <p class="text-[11px] text-[#8FA3C8]">Statistics &amp; period comparison</p>
+            </div>
+            <div class="inline-flex rounded-full bg-[#070B19]/90 p-1 border border-[#60A5FA]/20">
+              <button type="button" id="report-btn-week" onclick="setProgressPeriod('week')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#38BDF8] text-[#050814] transition">
+                Week
+              </button>
+              <button type="button" id="report-btn-month" onclick="setProgressPeriod('month')" class="px-3 py-1 rounded-full text-[11px] font-semibold text-[#8FA3C8] hover:text-white transition">
+                Month
+              </button>
+            </div>
+          </div>
+
+          <!-- Metrics & Multi-Ring Blue Arcs -->
+          <div class="mt-4 rounded-[26px] blue-glass-card p-4 flex items-center justify-between gap-3">
+            <div class="space-y-3 flex-1 min-w-0">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] flex items-center justify-center shrink-0">
+                  <i data-lucide="gauge" class="w-3.5 h-3.5"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] text-[#8FA3C8]">Sleep Score</p>
+                  <p class="font-display text-xs font-bold text-[#E6EEFF]">
+                    <span id="metric-sleep-score">--</span>
+                    <span id="metric-score-delta" class="text-[10px] font-semibold text-[#38BDF8] ml-1"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-full bg-[#60A5FA]/15 text-[#60A5FA] flex items-center justify-center shrink-0">
+                  <i data-lucide="bed-double" class="w-3.5 h-3.5"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] text-[#8FA3C8]">Avg Duration</p>
+                  <p class="font-display text-xs font-bold text-[#E6EEFF]">
+                    <span id="metric-avg-duration">--</span>
+                    <span id="metric-dur-delta" class="text-[10px] font-semibold text-[#7DD3FC] ml-1"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-full bg-[#818CF8]/15 text-[#818CF8] flex items-center justify-center shrink-0">
+                  <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] text-[#8FA3C8]">Consistency</p>
+                  <p class="font-display text-xs font-bold text-[#E6EEFF]">
+                    <span id="metric-consistency">--</span>
+                    <span id="metric-cons-delta" class="text-[10px] font-semibold text-[#93C5FD] ml-1"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-full bg-[#22D3EE]/15 text-[#22D3EE] flex items-center justify-center shrink-0">
+                  <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] text-[#8FA3C8]">Avg Stress</p>
+                  <p class="font-display text-xs font-bold text-[#E6EEFF]">
+                    <span id="metric-avg-stress">--</span>
+                    <span id="metric-stress-delta" class="text-[10px] font-semibold text-[#8FA3C8] ml-1"></span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Concentric Blue Arcs -->
+            <div class="w-24 h-36 shrink-0 flex items-center justify-end">
+              <svg id="home-concentric-arcs" viewBox="0 0 92 150" class="w-24 h-36 overflow-visible"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 space-y-4">
+          <!-- Period Comparison & Trend Card (Module 6) -->
+          <div class="rounded-[26px] blue-glass-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xs font-bold uppercase tracking-wider text-[#93C5FD]">Period Comparison &amp; Trends</h2>
+              <button type="button" onclick="refreshProgressReport(true)" class="text-[11px] font-semibold text-[#38BDF8] hover:text-[#7DD3FC] flex items-center gap-1">
+                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                <span>Analyze</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-2xl bg-[#070B19]/80 border border-[#60A5FA]/15 p-3">
+                <span class="text-[10px] text-[#8FA3C8] block">Recent Window</span>
+                <span id="comp-recent-val" class="font-display text-sm font-bold text-[#E6EEFF]">No logs</span>
+                <span id="comp-recent-sub" class="text-[10px] text-[#8FA3C8] block mt-0.5">0 sessions</span>
+              </div>
+              <div class="rounded-2xl bg-[#070B19]/80 border border-[#60A5FA]/15 p-3">
+                <span class="text-[10px] text-[#8FA3C8] block">Prior / Baseline</span>
+                <span id="comp-prior-val" class="font-display text-sm font-bold text-[#93C5FD]">No logs</span>
+                <span id="comp-delta-badge" class="text-[10px] text-[#38BDF8] font-semibold block mt-0.5">--</span>
+              </div>
+            </div>
+            <div id="progress-highlights-box" class="rounded-2xl bg-[#070B19]/65 border border-[#60A5FA]/10 p-3 space-y-1.5 text-xs text-[#C7D7F5]">
+              <p class="text-[11px] text-[#8FA3C8]">Record sleep sessions, diary entries, and mood check-ins to view improvements, focus areas, and weekly AI summaries.</p>
+            </div>
+          </div>
+
+          <!-- Module 5: Smart Sleep Reminder & AI Bedtime Routine -->
+          <div class="rounded-[26px] blue-glass-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="alarm-clock" class="w-4 h-4 text-[#38BDF8]"></i>
+                <h2 class="font-display text-sm font-bold text-[#E6EEFF]">Smart Sleep Reminder</h2>
+              </div>
+              <button type="button" onclick="openReminderModal()" class="text-xs font-semibold text-[#38BDF8] hover:text-[#7DD3FC]">
+                Configure
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-2xl bg-[#070B19]/80 border border-[#60A5FA]/15 p-2.5">
+                <span class="text-[10px] text-[#8FA3C8] block">Screen Cutoff</span>
+                <span id="rem-display-cutoff" class="font-display text-xs font-bold text-[#7DD3FC]">Not set</span>
+              </div>
+              <div class="rounded-2xl bg-[#070B19]/80 border border-[#60A5FA]/15 p-2.5">
+                <span class="text-[10px] text-[#8FA3C8] block">Bedtime</span>
+                <span id="rem-display-bed" class="font-display text-xs font-bold text-[#E6EEFF]">Not set</span>
+              </div>
+              <div class="rounded-2xl bg-[#070B19]/80 border border-[#60A5FA]/15 p-2.5">
+                <span class="text-[10px] text-[#8FA3C8] block">Wake Target</span>
+                <span id="rem-display-wake" class="font-display text-xs font-bold text-[#93C5FD]">Not set</span>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-[#070B19]/70 border border-[#38BDF8]/15 p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#38BDF8]">AI Bedtime Routine</span>
+                <span id="rem-streak-label" class="text-[10px] font-semibold text-[#8FA3C8]">0-day streak</span>
+              </div>
+              <div id="ai-routine-steps" class="space-y-1.5 text-[11px] text-[#8FA3C8]">
+                Set your bedtime, wake time, and screen-time reminder to generate a personalized routine.
+              </div>
+            </div>
+          </div>
+          <!-- Quick Module Shortcuts -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="switchMainTab('tracker')" class="rounded-2xl blue-glass-card p-3.5 text-left hover:border-[#38BDF8]/40 transition">
+              <div class="flex items-center justify-between mb-1.5">
+                <i data-lucide="clock" class="w-4 h-4 text-[#38BDF8]"></i>
+                <span class="text-[10px] text-[#8FA3C8]">Mod 1</span>
+              </div>
+              <p class="font-display text-xs font-bold text-[#E6EEFF]">Sleep Tracker</p>
+              <p class="text-[10px] text-[#8FA3C8] mt-0.5">Log times &amp; patterns</p>
+            </button>
+            <button type="button" onclick="switchMainTab('ai-diary')" class="rounded-2xl blue-glass-card p-3.5 text-left hover:border-[#38BDF8]/40 transition">
+              <div class="flex items-center justify-between mb-1.5">
+                <i data-lucide="bot" class="w-4 h-4 text-[#60A5FA]"></i>
+                <span class="text-[10px] text-[#8FA3C8]">Mod 2 &amp; 4</span>
+              </div>
+              <p class="font-display text-xs font-bold text-[#E6EEFF]">AI Coach &amp; Diary</p>
+              <p class="text-[10px] text-[#8FA3C8] mt-0.5">NLP chat &amp; habit log</p>
+            </button>
+            <button type="button" onclick="switchMainTab('relax-sounds')" class="rounded-2xl blue-glass-card p-3.5 text-left hover:border-[#38BDF8]/40 transition">
+              <div class="flex items-center justify-between mb-1.5">
+                <i data-lucide="waves" class="w-4 h-4 text-[#22D3EE]"></i>
+                <span class="text-[10px] text-[#8FA3C8]">Mod 3 &amp; 7</span>
+              </div>
+              <p class="font-display text-xs font-bold text-[#E6EEFF]">Relax &amp; Sounds</p>
+              <p class="text-[10px] text-[#8FA3C8] mt-0.5">Breathing &amp; audio mix</p>
+            </button>
+            <button type="button" onclick="switchMainTab('mood')" class="rounded-2xl blue-glass-card p-3.5 text-left hover:border-[#38BDF8]/40 transition">
+              <div class="flex items-center justify-between mb-1.5">
+                <i data-lucide="smile" class="w-4 h-4 text-[#818CF8]"></i>
+                <span class="text-[10px] text-[#8FA3C8]">Mod 8</span>
+              </div>
+              <p class="font-display text-xs font-bold text-[#E6EEFF]">Mood &amp; Stress</p>
+              <p class="text-[10px] text-[#8FA3C8] mt-0.5">Emotion &amp; sleep link</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SMART SLEEP TRACKER (Module 1) ==================== -->
+      <section id="tab-tracker" class="hidden space-y-4">
+        <div class="nocturnal-header px-5 pt-3 pb-5 rounded-b-[34px] border-b border-[#60A5FA]/15">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="switchMainTab('home')" class="w-9 h-9 rounded-full bg-[#131D3A] border border-[#60A5FA]/20 flex items-center justify-center text-[#E6EEFF]">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <h1 class="font-display text-base font-bold text-[#E6EEFF]">Smart Sleep Tracker</h1>
+            <button type="button" onclick="openReminderModal()" class="w-9 h-9 rounded-full bg-[#131D3A] border border-[#60A5FA]/20 flex items-center justify-center text-[#93C5FD]">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Radial Duration Readout -->
+          <div class="mt-4 flex flex-col items-center">
+            <div class="relative w-48 h-48 flex items-center justify-center">
+              <svg viewBox="0 0 200 200" class="w-full h-full">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(143,163,200,0.14)" stroke-width="12" />
+                <path id="tracker-dial-arc" d="" fill="none" stroke="url(#dialBlueGrad)" stroke-width="12" stroke-linecap="round" />
+                <defs>
+                  <linearGradient id="dialBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38BDF8" />
+                    <stop offset="100%" stop-color="#818CF8" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <div class="font-display text-[#E6EEFF]">
+                  <span id="tracker-dial-hrs" class="text-3xl font-bold">00</span>
+                  <span class="text-xs text-[#8FA3C8] ml-0.5">hr</span>
+                </div>
+                <span id="tracker-dial-mins" class="text-xs text-[#7DD3FC] mt-0.5">00min</span>
+                <span id="tracker-consistency-label" class="text-[10px] text-[#8FA3C8] mt-1">Consistency: --</span>
+              </div>
+            </div>
+            <!-- Sleep & Wake Time Inputs -->
+            <div class="w-full grid grid-cols-2 gap-2.5 mt-2">
+              <div class="rounded-2xl bg-[#0E152B]/90 border border-[#60A5FA]/20 px-3 py-2">
+                <label for="input-sleep-time" class="block text-[10px] text-[#8FA3C8]">Sleep Time</label>
+                <input id="input-sleep-time" type="time" onchange="updateTrackerDialPreview()" class="w-full bg-transparent font-display text-sm font-bold text-[#E6EEFF] focus:outline-none mt-0.5" />
+              </div>
+              <div class="rounded-2xl bg-[#0E152B]/90 border border-[#60A5FA]/20 px-3 py-2">
+                <label for="input-wake-time" class="block text-[10px] text-[#8FA3C8]">Wake Time</label>
+                <input id="input-wake-time" type="time" onchange="updateTrackerDialPreview()" class="w-full bg-transparent font-display text-sm font-bold text-[#E6EEFF] focus:outline-none mt-0.5" />
+              </div>
+            </div>
+
+            <button type="button" onclick="logSleepSession()" class="mt-3 w-full py-2.5 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#050814] font-display text-xs font-bold shadow-lg shadow-[#38BDF8]/20 transition">
+              + Save Sleep Session
+            </button>
+          </div>
+        </div>
+
+        <div class="px-4 space-y-4">
+          <!-- Weekly / Monthly Pattern Toggle & Chart -->
+          <div class="rounded-[26px] blue-glass-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xs font-bold uppercase tracking-wider text-[#93C5FD]">Sleep Pattern View</h2>
+              <div class="inline-flex rounded-full bg-[#070B19] p-0.5 border border-[#60A5FA]/20">
+                <button type="button" id="pattern-btn-weekly" onclick="setPatternMode('weekly')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#38BDF8] text-[#050814]">
+                  Weekly
+                </button>
+                <button type="button" id="pattern-btn-monthly" onclick="setPatternMode('monthly')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold text-[#8FA3C8]">
+                  Monthly
+                </button>
+              </div>
+            </div>
+            <div id="tracker-pattern-chart" class="h-36 flex items-end justify-between gap-2 pt-3 px-1"></div>
+          </div>
+
+          <!-- AI Irregular Habit & Pattern Analyzer -->
+          <div class="rounded-[26px] blue-ai-card p-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="cpu" class="w-4 h-4 text-[#38BDF8]"></i>
+              <h2 class="font-display text-xs font-bold text-[#E6EEFF]">AI Sleep Pattern &amp; Habit Analysis</h2>
+            </div>
+            <p id="ai-tracker-analysis" class="text-xs text-[#C7D7F5] leading-relaxed">
+              No sleep sessions recorded yet. Log your sleep and wake times to detect irregular bedtimes, short sleep windows, or schedule drift.
+            </p>
+          </div>
+
+          <!-- Recorded Sleep Sessions List -->
+          <div class="space-y-2">
+            <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[#8FA3C8] px-1">Sleep Log History</h3>
+            <div id="sleep-history-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: AI SLEEP ASSISTANT & SLEEP DIARY (Modules 2 & 4) ==================== -->
+      <section id="tab-ai-diary" class="hidden space-y-4 px-4 pt-3">
+        <!-- Segmented Switcher -->
+        <div class="p-1 rounded-full bg-[#0E152B] border border-[#60A5FA]/20 grid grid-cols-2 gap-1">
+          <button type="button" id="subtab-ai-btn" onclick="switchAiDiarySubtab('ai')" class="py-2 rounded-full text-xs font-display font-bold bg-[#38BDF8] text-[#050814] transition">
+            AI Sleep Assistant
+          </button>
+          <button type="button" id="subtab-diary-btn" onclick="switchAiDiarySubtab('diary')" class="py-2 rounded-full text-xs font-display font-bold text-[#8FA3C8] hover:text-white transition">
+            Sleep Diary
+          </button>
+        </div>
+
+        <!-- Module 2: NLP AI Sleep Assistant -->
+        <div id="subpanel-ai" class="space-y-3">
+          <div class="rounded-[24px] blue-ai-card p-3.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-2xl bg-[#38BDF8]/15 border border-[#38BDF8]/30 text-[#38BDF8] flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h2 class="font-display text-xs font-bold text-[#E6EEFF]">Ease NLP Sleep Coach</h2>
+                <p class="text-[10px] text-[#8FA3C8]">Intent &amp; sleep-concern analysis</p>
+              </div>
+            </div>
+            <button type="button" onclick="clearAiChat()" class="px-2.5 py-1 rounded-full bg-[#070B19] border border-[#60A5FA]/20 text-[10px] text-[#8FA3C8] hover:text-white">
+              Clear
+            </button>
+          </div>
+
+          <!-- NLP Quick Prompt Chips -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="sendQuickNlpPrompt('I have racing thoughts at night and struggle to fall asleep')" class="px-3 py-1.5 rounded-full bg-[#131D3A] hover:bg-[#1B2850] border border-[#60A5FA]/20 text-[11px] text-[#93C5FD] whitespace-nowrap">
+              Racing thoughts
+            </button>
+            <button type="button" onclick="sendQuickNlpPrompt('I drank coffee late today and woke up during the night')" class="px-3 py-1.5 rounded-full bg-[#131D3A] hover:bg-[#1B2850] border border-[#60A5FA]/20 text-[11px] text-[#93C5FD] whitespace-nowrap">
+              Late caffeine &amp; waking
+            </button>
+            <button type="button" onclick="sendQuickNlpPrompt('How much deep sleep do adults need and how can I keep a consistent schedule?')" class="px-3 py-1.5 rounded-full bg-[#131D3A] hover:bg-[#1B2850] border border-[#60A5FA]/20 text-[11px] text-[#93C5FD] whitespace-nowrap">
+              Sleep science &amp; schedule
+            </button>
+          </div>
+
+          <!-- Chat Feed -->
+          <div id="nlp-chat-feed" class="h-[340px] overflow-y-auto no-scrollbar rounded-[26px] bg-[#0E152B]/90 border border-[#60A5FA]/15 p-3.5 space-y-3"></div>
+
+          <!-- Message Input -->
+          <form onsubmit="handleNlpChatSubmit(event)" class="flex items-center gap-2">
+            <input id="nlp-chat-input" type="text" required placeholder="Share sleep concerns or ask a question..." class="flex-1 rounded-full bg-[#131D3A] px-4 py-2.5 text-xs text-[#E6EEFF] placeholder-[#6B7FA6] border border-[#60A5FA]/25 focus:outline-none focus:border-[#38BDF8]" />
+            <button id="nlp-chat-send" type="submit" class="w-10 h-10 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#050814] flex items-center justify-center shrink-0 shadow-lg shadow-[#38BDF8]/20">
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Module 4: Sleep Diary & AI Habit Pattern Analysis -->
+        <div id="subpanel-diary" class="hidden space-y-4">
+          <form onsubmit="saveSleepDiaryEntry(event)" class="rounded-[26px] blue-glass-card p-4 space-y-3.5">
+            <h2 class="font-display text-sm font-bold text-[#E6EEFF]">Log Daily Sleep Diary</h2>
+
+            <div>
+              <label class="block text-[11px] text-[#8FA3C8] mb-1.5">Sleep Experience (1 = Poor, 5 = Refreshing)</label>
+              <div class="grid grid-cols-5 gap-1.5">
+                <button type="button" onclick="selectDiaryRating(1)" class="diary-rate-btn py-1.5 rounded-xl text-xs font-bold bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">1★</button>
+                <button type="button" onclick="selectDiaryRating(2)" class="diary-rate-btn py-1.5 rounded-xl text-xs font-bold bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">2★</button>
+                <button type="button" onclick="selectDiaryRating(3)" class="diary-rate-btn py-1.5 rounded-xl text-xs font-bold bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">3★</button>
+                <button type="button" onclick="selectDiaryRating(4)" class="diary-rate-btn py-1.5 rounded-xl text-xs font-bold bg-[#38BDF8] text-[#050814]">4★</button>
+                <button type="button" onclick="selectDiaryRating(5)" class="diary-rate-btn py-1.5 rounded-xl text-xs font-bold bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">5★</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="diary-caffeine-select" class="block text-[11px] text-[#8FA3C8] mb-1">Caffeine Intake</label>
+                <select id="diary-caffeine-select" class="w-full rounded-2xl bg-[#070B19] px-3 py-2 text-xs text-[#E6EEFF] border border-[#60A5FA]/20 focus:outline-none">
+                  <option value="None">None</option>
+                  <option value="1 Cup (Morning)">1 Cup (Morning)</option>
+                  <option value="2+ Cups (Morning)">2+ Cups (Morning)</option>
+                  <option value="After 2 PM">After 2 PM</option>
+                  <option value="Late Evening">Late Evening</option>
+                </select>
+              </div>
+              <div>
+                <label for="diary-stress-input" class="block text-[11px] text-[#8FA3C8] mb-1">Stress Score: <span id="diary-stress-val" class="text-[#38BDF8] font-bold">4/10</span></label>
+                <input id="diary-stress-input" type="range" min="1" max="10" value="4" oninput="document.getElementById('diary-stress-val').textContent = this.value + '/10'" class="w-full blue-slider mt-2.5" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-[#8FA3C8] mb-1.5">Bedtime Activities</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="toggleDiaryActivityChip(this, 'Phone / Screen in Bed')" class="diary-act-btn px-2.5 py-1 rounded-full text-[11px] bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">Phone / Screen in Bed</button>
+                <button type="button" onclick="toggleDiaryActivityChip(this, 'Reading')" class="diary-act-btn px-2.5 py-1 rounded-full text-[11px] bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">Reading</button>
+                <button type="button" onclick="toggleDiaryActivityChip(this, 'Late Work / Study')" class="diary-act-btn px-2.5 py-1 rounded-full text-[11px] bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">Late Work / Study</button>
+                <button type="button" onclick="toggleDiaryActivityChip(this, 'Warm Shower')" class="diary-act-btn px-2.5 py-1 rounded-full text-[11px] bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">Warm Shower</button>
+                <button type="button" onclick="toggleDiaryActivityChip(this, 'Heavy Meal')" class="diary-act-btn px-2.5 py-1 rounded-full text-[11px] bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">Heavy Meal</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="diary-notes-input" class="block text-[11px] text-[#8FA3C8] mb-1">Sleep Experience Notes</label>
+              <input id="diary-notes-input" type="text" placeholder="How did you fall asleep and wake up?" class="w-full rounded-2xl bg-[#070B19] px-3.5 py-2 text-xs text-[#E6EEFF] placeholder-[#5A6E96] border border-[#60A5FA]/20 focus:outline-none" />
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#050814] font-display text-xs font-bold transition">
+              Save Diary Entry
+            </button>
+          </form>
+          <!-- AI Habit Pattern Analysis -->
+          <div class="rounded-[26px] blue-ai-card p-4 space-y-1.5">
+            <div class="flex items-center gap-2">
+              <i data-lucide="search-check" class="w-4 h-4 text-[#38BDF8]"></i>
+              <h3 class="font-display text-xs font-bold text-[#E6EEFF]">AI Diary Habit Pattern Analysis</h3>
+            </div>
+            <p id="ai-diary-analysis" class="text-xs text-[#C7D7F5] leading-relaxed">
+              No diary entries logged yet. Add daily entries to identify habits associated with poorer sleep.
+            </p>
+          </div>
+
+          <div id="diary-history-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: RELAXATION, MEDITATION & AMBIENT SOUNDS (Modules 3 & 7) ==================== -->
+      <section id="tab-relax-sounds" class="hidden space-y-4 px-4 pt-3">
+        <!-- Sub-navigation -->
+        <div class="p-1 rounded-full bg-[#0E152B] border border-[#60A5FA]/20 grid grid-cols-2 gap-1">
+          <button type="button" id="subtab-relax-btn" onclick="switchRelaxSoundsSubtab('relax')" class="py-2 rounded-full text-xs font-display font-bold bg-[#38BDF8] text-[#050814] transition">
+            Breathing &amp; Meditate
+          </button>
+          <button type="button" id="subtab-sounds-btn" onclick="switchRelaxSoundsSubtab('sounds')" class="py-2 rounded-full text-xs font-display font-bold text-[#8FA3C8] hover:text-white transition">
+            Ambient Sounds
+          </button>
+        </div>
+
+        <!-- Module 3: Relaxation & Meditation -->
+        <div id="subpanel-relax" class="space-y-4">
+          <!-- AI Relaxation Recommendation -->
+          <div class="rounded-[26px] blue-ai-card p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#38BDF8]">AI Relaxation Pick</span>
+              <h3 id="ai-relax-pick-title" class="font-display text-xs font-bold text-[#E6EEFF] mt-0.5">4-7-8 Calm Breathing</h3>
+              <p id="ai-relax-pick-reason" class="text-[11px] text-[#8FA3C8] mt-0.5">Log mood or stress to tailor recommendations to your tension level.</p>
+            </div>
+            <button type="button" onclick="launchRecommendedBreathing()" class="px-3 py-1.5 rounded-full bg-[#38BDF8] text-[#050814] text-[11px] font-bold shrink-0">
+              Start
+            </button>
+          </div>
+
+          <!-- Breathing Technique Selector & Animated Orb -->
+          <div class="rounded-[28px] blue-glass-card p-5 flex flex-col items-center space-y-4">
+            <div class="flex flex-wrap justify-center gap-1.5">
+              <button type="button" id="breath-mode-478" onclick="setBreathingMode('478')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#38BDF8] text-[#050814]">4-7-8 Breath</button>
+              <button type="button" id="breath-mode-box" onclick="setBreathingMode('box')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">Box Breath</button>
+              <button type="button" id="breath-mode-sigh" onclick="setBreathingMode('sigh')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15">Physiological Sigh</button>
+            </div>
+
+            <div class="relative w-40 h-40 flex items-center justify-center my-1">
+              <div class="absolute inset-0 rounded-full border border-[#38BDF8]/20"></div>
+              <div id="breathing-orb" class="w-24 h-24 rounded-full bg-gradient-to-br from-[#38BDF8] via-[#60A5FA] to-[#818CF8] shadow-[0_0_40px_rgba(56,189,248,0.45)] flex flex-col items-center justify-center transition-transform ease-in-out">
+                <span id="breathing-phase-text" class="font-display text-xs font-bold text-[#050814]">Inhale</span>
+                <span id="breathing-sec-text" class="text-[11px] font-bold text-[#050814]/85">4s</span>
+              </div>
+            </div>
+
+            <div class="w-full flex items-center justify-between text-xs text-[#8FA3C8]">
+              <span>Cycles: <strong id="breathing-cycle-count" class="text-[#E6EEFF]">0</strong></span>
+              <button type="button" onclick="toggleBreathCue()" class="inline-flex items-center gap-1 text-[#7DD3FC] hover:text-white">
+                <i id="breath-cue-icon" data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span id="breath-cue-text">Cue On</span>
+              </button>
+            </div>
+
+            <button type="button" id="breathing-toggle-btn" onclick="toggleBreathingGuide()" class="w-full py-3 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#050814] font-display text-xs font-bold flex items-center justify-center gap-2 transition">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Start Guided Breathing</span>
+            </button>
+          </div>
+
+          <!-- Guided Sleep Meditations -->
+          <div class="space-y-2">
+            <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[#8FA3C8] px-1">Guided Meditation Sessions</h3>
+            <div id="meditation-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Module 7: Ambient Sound Library -->
+        <div id="subpanel-sounds" class="hidden space-y-4">
+          <div class="rounded-[26px] blue-glass-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <h2 class="font-display text-sm font-bold text-[#E6EEFF]">Ambient Sound Library</h2>
+                <span id="active-sound-pill" class="hidden px-2 py-0.5 rounded-full bg-[#38BDF8]/20 text-[#7DD3FC] text-[10px] font-semibold">Playing</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="timer" class="w-3.5 h-3.5 text-[#38BDF8]"></i>
+                <select id="sound-sleep-timer" onchange="setAmbientSleepTimer(this.value)" class="rounded-full bg-[#070B19] border border-[#60A5FA]/20 px-2.5 py-1 text-[11px] text-[#E6EEFF] focus:outline-none">
+                  <option value="0">Timer: Off</option>
+                  <option value="15">15 min</option>
+                  <option value="30">30 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60">60 min</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="sound-timer-status" class="hidden rounded-2xl bg-[#070B19] border border-[#38BDF8]/25 px-3 py-2 flex items-center justify-between text-xs">
+              <span class="text-[#8FA3C8]">Sleep timer remaining</span>
+              <span id="sound-timer-clock" class="font-display font-bold text-[#38BDF8]">00:00</span>
+            </div>
+
+            <!-- AI Sound Recommendation -->
+            <div class="rounded-2xl bg-[#070B19]/80 border border-[#60A5FA]/15 p-3 flex items-center justify-between gap-2">
+              <p class="text-[11px] text-[#C7D7F5]">
+                <span class="text-[#38BDF8] font-semibold">AI Sound Match:</span>
+                <span id="ai-sound-match-text">Play any soundscape to tailor recommendations to your listening habits.</span>
+              </p>
+              <button type="button" onclick="playAiRecommendedSound()" class="px-3 py-1.5 rounded-full bg-[#38BDF8] text-[#050814] text-[10px] font-bold shrink-0">
+                Play Pick
+              </button>
+            </div>
+          </div>
+          <div id="ambient-sounds-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: MOOD & STRESS TRACKER (Module 8) ==================== -->
+      <section id="tab-mood" class="hidden space-y-4 px-4 pt-3">
+        <form onsubmit="saveMoodStressEntry(event)" class="rounded-[26px] blue-glass-card p-4 space-y-3.5">
+          <h1 class="font-display text-base font-bold text-[#E6EEFF]">Mood &amp; Stress Tracker</h1>
+
+          <div>
+            <label class="block text-[11px] text-[#8FA3C8] mb-1.5">Current Mood</label>
+            <div class="grid grid-cols-5 gap-1.5">
+              <button type="button" data-mood="Calm" onclick="pickMoodChoice('Calm', 2)" class="mood-pick-btn py-2 rounded-2xl bg-[#38BDF8] text-[#050814] flex flex-col items-center gap-1 transition">
+                <span class="text-base">🌊</span>
+                <span class="text-[10px] font-bold">Calm</span>
+              </button>
+              <button type="button" data-mood="Rested" onclick="pickMoodChoice('Rested', 2)" class="mood-pick-btn py-2 rounded-2xl bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15 flex flex-col items-center gap-1 transition">
+                <span class="text-base">✨</span>
+                <span class="text-[10px] font-semibold">Rested</span>
+              </button>
+              <button type="button" data-mood="Tired" onclick="pickMoodChoice('Tired', 4)" class="mood-pick-btn py-2 rounded-2xl bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15 flex flex-col items-center gap-1 transition">
+                <span class="text-base">🌙</span>
+                <span class="text-[10px] font-semibold">Tired</span>
+              </button>
+              <button type="button" data-mood="Anxious" onclick="pickMoodChoice('Anxious', 7)" class="mood-pick-btn py-2 rounded-2xl bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15 flex flex-col items-center gap-1 transition">
+                <span class="text-base">🌧️</span>
+                <span class="text-[10px] font-semibold">Anxious</span>
+              </button>
+              <button type="button" data-mood="Stressed" onclick="pickMoodChoice('Stressed', 8)" class="mood-pick-btn py-2 rounded-2xl bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15 flex flex-col items-center gap-1 transition">
+                <span class="text-base">⚡</span>
+                <span class="text-[10px] font-semibold">Stressed</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-[#8FA3C8]">Stress Level</span>
+              <span id="mood-stress-readout" class="font-bold text-[#38BDF8]">2 / 10 (Low)</span>
+            </div>
+            <input id="mood-stress-slider" type="range" min="1" max="10" value="2" oninput="updateMoodStressReadout(this.value)" class="w-full blue-slider" />
+          </div>
+
+          <div>
+            <label for="mood-note-input" class="block text-[11px] text-[#8FA3C8] mb-1">Emotional &amp; Day Reflection</label>
+            <input id="mood-note-input" type="text" placeholder="What shaped your mood or stress today?" class="w-full rounded-2xl bg-[#070B19] px-3.5 py-2 text-xs text-[#E6EEFF] placeholder-[#5A6E96] border border-[#60A5FA]/20 focus:outline-none" />
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#050814] font-display text-xs font-bold transition">
+            Save Mood &amp; Stress Check-In
+          </button>
+        </form>
+
+        <!-- Mood, Stress & Sleep Overlay Chart -->
+        <div class="rounded-[26px] blue-glass-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xs font-bold uppercase tracking-wider text-[#93C5FD]">Stress vs. Sleep Quality</h2>
+            <div class="flex items-center gap-2.5 text-[10px]">
+              <span class="inline-flex items-center gap-1 text-[#818CF8]"><span class="w-2 h-2 rounded-full bg-[#818CF8]"></span>Stress</span>
+              <span class="inline-flex items-center gap-1 text-[#38BDF8]"><span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>Sleep</span>
+            </div>
+          </div>
+          <div id="mood-sleep-chart" class="h-36 flex items-end justify-between gap-2 pt-3 px-1"></div>
+        </div>
+
+        <!-- AI Correlation Analysis -->
+        <div class="rounded-[26px] blue-ai-card p-4 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4 text-[#38BDF8]"></i>
+            <h3 class="font-display text-xs font-bold text-[#E6EEFF]">AI Mood, Stress &amp; Sleep Correlation</h3>
+          </div>
+          <p id="ai-mood-correlation" class="text-xs text-[#C7D7F5] leading-relaxed">
+            No mood or stress entries recorded yet. Log check-ins to examine relationships between stress, mood, and sleep patterns.
+          </p>
+        </div>
+
+        <div id="mood-history-list" class="space-y-2"></div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+    <nav id="bottom-nav" class="shrink-0 px-3 pb-3 pt-1.5 bg-[#070B19]/95 backdrop-blur-xl border-t border-[#60A5FA]/15 flex items-center justify-between z-30">
+      <button type="button" id="nav-home" onclick="switchMainTab('home')" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#38BDF8] text-[#050814] font-display text-xs font-bold transition">
+        <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+        <span class="nav-label">Home</span>
+      </button>
+
+      <button type="button" id="nav-tracker" onclick="switchMainTab('tracker')" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[#8FA3C8] hover:text-white font-display text-xs font-bold transition">
+        <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
+        <span class="nav-label hidden">Tracker</span>
+      </button>
+
+      <button type="button" id="nav-ai-diary" onclick="switchMainTab('ai-diary')" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[#8FA3C8] hover:text-white font-display text-xs font-bold transition">
+        <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+        <span class="nav-label hidden">AI &amp; Diary</span>
+      </button>
+
+      <button type="button" id="nav-relax-sounds" onclick="switchMainTab('relax-sounds')" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[#8FA3C8] hover:text-white font-display text-xs font-bold transition">
+        <i data-lucide="waves" class="w-4 h-4 shrink-0"></i>
+        <span class="nav-label hidden">Relax</span>
+      </button>
+
+      <button type="button" id="nav-mood" onclick="switchMainTab('mood')" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[#8FA3C8] hover:text-white font-display text-xs font-bold transition">
+        <i data-lucide="smile" class="w-4 h-4 shrink-0"></i>
+        <span class="nav-label hidden">Mood</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODAL: SMART SLEEP REMINDERS ==================== -->
+    <div id="reminder-modal" class="hidden absolute inset-0 z-50 bg-[#040610]/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="w-full rounded-t-[30px] sm:rounded-[30px] bg-[#0E152B] border border-[#60A5FA]/25 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="alarm-clock" class="w-4 h-4 text-[#38BDF8]"></i>
+            <h3 class="font-display text-sm font-bold text-[#E6EEFF]">Smart Sleep Reminder Settings</h3>
+          </div>
+          <button type="button" onclick="closeReminderModal()" class="p-1.5 rounded-full bg-[#131D3A] text-[#8FA3C8] hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form onsubmit="saveReminderConfig(event)" class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="cfg-bedtime" class="block text-[11px] text-[#8FA3C8] mb-1">Target Bedtime</label>
+              <input id="cfg-bedtime" type="time" required class="w-full rounded-2xl bg-[#070B19] px-3 py-2 text-xs font-bold text-[#E6EEFF] border border-[#60A5FA]/20 focus:outline-none" />
+            </div>
+            <div>
+              <label for="cfg-waketime" class="block text-[11px] text-[#8FA3C8] mb-1">Target Wake Time</label>
+              <input id="cfg-waketime" type="time" required class="w-full rounded-2xl bg-[#070B19] px-3 py-2 text-xs font-bold text-[#E6EEFF] border border-[#60A5FA]/20 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="cfg-cutoff-mins" class="block text-[11px] text-[#8FA3C8] mb-1">Reduce Screen Time Before Bed</label>
+            <select id="cfg-cutoff-mins" class="w-full rounded-2xl bg-[#070B19] px-3 py-2 text-xs text-[#E6EEFF] border border-[#60A5FA]/20 focus:outline-none">
+              <option value="30">30 minutes before bedtime</option>
+              <option value="45">45 minutes before bedtime</option>
+              <option value="60">60 minutes before bedtime</option>
+            </select>
+          </div>
+
+          <label class="flex items-center justify-between rounded-2xl bg-[#070B19] border border-[#60A5FA]/15 p-3 cursor-pointer">
+            <div>
+              <span class="block text-xs font-semibold text-[#E6EEFF]">Enable Bedtime &amp; Screen Reminders</span>
+              <span class="block text-[10px] text-[#8FA3C8]">In-app wind-down alerts &amp; routine guidance</span>
+            </div>
+            <input id="cfg-enabled" type="checkbox" class="w-4 h-4 accent-[#38BDF8]" />
+          </label>
+
+          <button type="submit" class="w-full py-3 rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#050814] font-display text-xs font-bold transition">
+            Save Schedule &amp; AI Routine
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ACCOUNT & PRIVACY ==================== -->
+    <div id="privacy-account-modal" class="hidden absolute inset-0 z-50 bg-[#040610]/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="w-full rounded-t-[30px] sm:rounded-[30px] bg-[#0E152B] border border-[#60A5FA]/25 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#38BDF8]"></i>
+            <h3 class="font-display text-sm font-bold text-[#E6EEFF]">Account &amp; Storage Privacy</h3>
+          </div>
+          <button type="button" onclick="closePrivacyAccountModal()" class="p-1.5 rounded-full bg-[#131D3A] text-[#8FA3C8] hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-[#070B19] border border-[#60A5FA]/15 p-3.5 space-y-1">
+          <span class="text-[10px] uppercase tracking-wider text-[#8FA3C8]">Current Space</span>
+          <p id="modal-space-id" class="font-display text-xs font-bold text-[#7DD3FC] break-all">--</p>
+          <p class="text-[10px] text-[#8FA3C8] pt-0.5">Data is stored locally in this browser under your selected email or guest key.</p>
+        </div>
+
+        <div class="space-y-2">
+          <button type="button" onclick="closePrivacyAccountModal(); openAuthGate('register');" class="w-full py-2.5 px-4 rounded-full bg-[#182447] hover:bg-[#213261] text-[#E6EEFF] font-display text-xs font-bold transition flex items-center justify-center gap-2">
+            <i data-lucide="mail-plus" class="w-3.5 h-3.5 text-[#38BDF8]"></i>
+            <span>Register or Switch Email Account</span>
+          </button>
+          <button type="button" onclick="signOutToGate()" class="w-full py-2.5 px-4 rounded-full bg-[#131D3A] hover:bg-[#1A274D] text-[#93C5FD] border border-[#60A5FA]/20 font-display text-xs font-bold transition flex items-center justify-center gap-2">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Sign Out / Lock Screen</span>
+          </button>
+          <button type="button" onclick="resetCurrentSpaceToEmpty()" class="w-full py-2.5 px-4 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-display text-xs font-bold transition flex items-center justify-center gap-2">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Reset This Space to Empty</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. STORAGE KEYS & UNPOPULATED DEFAULT STATE FACTORY
+    // =========================================================================
+    const EMAIL_ACCOUNTS_KEY = 'sleepease_blue_accounts_v1';
+    const ACTIVE_SPACE_KEY = 'sleepease_blue_active_space_v1';
+    const SPACE_DATA_PREFIX = 'sleepease_blue_space_data_v1_';
+
+    function createEmptySpaceState(spaceId, email = '', displayName = 'Guest Session', isRegistered = false) {
+      return {
+        meta: {
+          spaceId,
+          email,
+          displayName,
+          isRegistered
+        },
+        progressPeriod: 'week',
+        patternMode: 'weekly',
+        reminders: {
+          bedtime: '',
+          waketime: '',
+          cutoffMins: 45,
+          enabled: false,
+          streak: 0
+        },
+        sleepSessions: [],
+        diaryEntries: [],
+        moodEntries: [],
+        chatMessages: [],
+        soundStats: {
+          rain: 0,
+          ocean: 0,
+          forest: 0,
+          white: 0,
+          brown: 0
+        }
+      };
+    }
+    function getAccountsMap() {
+      try {
+        return JSON.parse(localStorage.getItem(EMAIL_ACCOUNTS_KEY)) || {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveAccountsMap(map) {
+      localStorage.setItem(EMAIL_ACCOUNTS_KEY, JSON.stringify(map));
+    }
+
+    function getSpaceStorageKey(spaceId) {
+      return `${SPACE_DATA_PREFIX}${encodeURIComponent(spaceId)}`;
+    }
+
+    function loadSpaceState(spaceId) {
+      const raw = localStorage.getItem(getSpaceStorageKey(spaceId));
+      if (raw) {
+        try {
+          return JSON.parse(raw);
+        } catch (_) {}
+      }
+      const accounts = getAccountsMap();
+      if (accounts[spaceId]) {
+        return createEmptySpaceState(spaceId, spaceId, accounts[spaceId].displayName || spaceId.split('@')[0], true);
+      }
+      return createEmptySpaceState('guest_default', '', 'Guest Session', false);
+    }
+
+    let activeSpaceId = null;
+    let state = null;
+
+    let draftDiaryRating = 4;
+    let draftDiaryActivities = [];
+    let draftMood = 'Calm';
+    let draftStress = 2;
+
+    function persistSpace() {
+      if (!activeSpaceId || !state) return;
+      localStorage.setItem(getSpaceStorageKey(activeSpaceId), JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('opacity-0', '-translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', '-translate-y-2');
+      }, 3000);
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      document.getElementById('status-clock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // =========================================================================
+    // 2. EMAIL REGISTRATION, SIGN-IN & GUEST ISOLATION
+    // =========================================================================
+    function openAuthGate(mode = 'register') {
+      document.getElementById('onboarding-screen').classList.add('hidden');
+      document.getElementById('auth-gate-screen').classList.remove('hidden');
+      switchAuthGateTab(mode);
+      renderKnownEmails();
+      lucide.createIcons();
+    }
+
+    function closeAuthGateToOnboarding() {
+      document.getElementById('auth-gate-screen').classList.add('hidden');
+      document.getElementById('onboarding-screen').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function switchAuthGateTab(mode) {
+      const regTab = document.getElementById('auth-tab-register');
+      const loginTab = document.getElementById('auth-tab-login');
+      const regForm = document.getElementById('auth-register-form');
+      const loginForm = document.getElementById('auth-login-form');
+
+      if (mode === 'register') {
+        regTab.className = 'py-2 rounded-full text-xs font-display font-bold bg-[#38BDF8] text-[#050814] transition';
+        loginTab.className = 'py-2 rounded-full text-xs font-display font-bold text-[#8FA3C8] hover:text-white transition';
+        regForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        document.getElementById('auth-gate-title').textContent = 'Register Your Email';
+        document.getElementById('auth-gate-desc').textContent = 'Starts with zero pre-filled sample data. Your sleep logs, diary, mood, and AI chat stay isolated to your email on this browser.';
+      } else {
+        loginTab.className = 'py-2 rounded-full text-xs font-display font-bold bg-[#38BDF8] text-[#050814] transition';
+        regTab.className = 'py-2 rounded-full text-xs font-display font-bold text-[#8FA3C8] hover:text-white transition';
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        document.getElementById('auth-gate-title').textContent = 'Sign In With Email';
+        document.getElementById('auth-gate-desc').textContent = 'Unlock your private sleep space registered on this browser.';
+        updateLoginPinFieldVisibility();
+      }
+    }
+
+    function updateLoginPinFieldVisibility() {
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const accounts = getAccountsMap();
+      const pinGroup = document.getElementById('login-pin-group');
+      if (accounts[email] && accounts[email].pin) {
+        pinGroup.classList.remove('hidden');
+      } else {
+        pinGroup.classList.add('hidden');
+      }
+    }
+
+    function renderKnownEmails() {
+      const accounts = getAccountsMap();
+      const emails = Object.keys(accounts);
+      const wrap = document.getElementById('known-emails-list');
+      if (!emails.length) {
+        wrap.innerHTML = `<p class="text-[11px] text-[#8FA3C8] text-center py-1">No registered emails on this device yet.</p>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <span class="block text-[10px] uppercase tracking-wider text-[#8FA3C8]">Saved Emails on Device</span>
+        <div class="flex flex-wrap gap-1.5">
+          ${emails.map(em => `
+            <button type="button" onclick="fillRegisteredEmail('${escapeHtml(em)}')" class="px-2.5 py-1 rounded-full bg-[#070B19] hover:bg-[#182447] border border-[#60A5FA]/20 text-[11px] text-[#7DD3FC]">
+              ${escapeHtml(em)}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function fillRegisteredEmail(email) {
+      document.getElementById('login-email').value = email;
+      updateLoginPinFieldVisibility();
+    }
+
+    function handleEmailRegistration(e) {
+      e.preventDefault();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const nameInput = document.getElementById('reg-name').value.trim();
+      const pin = document.getElementById('reg-pin').value.trim();
+      if (!email) return;
+
+      const accounts = getAccountsMap();
+      if (accounts[email]) {
+        showToast('Email already registered — switched to Sign In');
+        switchAuthGateTab('login');
+        document.getElementById('login-email').value = email;
+        updateLoginPinFieldVisibility();
+        return;
+      }
+
+      const displayName = nameInput || email.split('@')[0];
+      accounts[email] = { email, displayName, pin };
+      saveAccountsMap(accounts);
+
+      const fresh = createEmptySpaceState(email, email, displayName, true);
+      localStorage.setItem(getSpaceStorageKey(email), JSON.stringify(fresh));
+
+      document.getElementById('reg-email').value = '';
+      document.getElementById('reg-name').value = '';
+      document.getElementById('reg-pin').value = '';
+
+      enterSpace(email, fresh);
+      showToast(`Private space created for ${email}`);
+    }
+
+    function handleEmailSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pin = document.getElementById('login-pin').value.trim();
+      const accounts = getAccountsMap();
+
+      if (!accounts[email]) {
+        showToast('Email not registered on this device yet');
+        return;
+      }
+      if (accounts[email].pin && accounts[email].pin !== pin) {
+        document.getElementById('login-pin-group').classList.remove('hidden');
+        showToast('Incorrect privacy passcode');
+        return;
+      }
+
+      const loaded = loadSpaceState(email);
+      document.getElementById('login-pin').value = '';
+      enterSpace(email, loaded);
+      showToast(`Signed in to ${email}`);
+    }
+
+    function continueWithoutEmail() {
+      const guestSpace = loadSpaceState('guest_default');
+      enterSpace('guest_default', guestSpace);
+      showToast('Started fresh guest session');
+    }
+
+    function enterSpace(spaceId, spaceData) {
+      activeSpaceId = spaceId;
+      state = spaceData;
+      localStorage.setItem(ACTIVE_SPACE_KEY, spaceId);
+
+      document.getElementById('onboarding-screen').classList.add('hidden');
+      document.getElementById('auth-gate-screen').classList.add('hidden');
+
+      syncAllModulesFromState();
+      switchMainTab('home');
+    }
+
+    function openPrivacyAccountModal() {
+      if (!state) return;
+      document.getElementById('modal-space-id').textContent = state.meta.isRegistered
+        ? `${state.meta.email} (Registered Private Space)`
+        : 'Guest Session (Unregistered Local Space)';
+      document.getElementById('privacy-account-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closePrivacyAccountModal() {
+      document.getElementById('privacy-account-modal').classList.add('hidden');
+    }
+
+    function signOutToGate() {
+      closePrivacyAccountModal();
+      localStorage.removeItem(ACTIVE_SPACE_KEY);
+      activeSpaceId = null;
+      state = null;
+      openAuthGate('login');
+      showToast('Locked session');
+    }
+
+    function resetCurrentSpaceToEmpty() {
+      if (!activeSpaceId || !state) return;
+      const empty = createEmptySpaceState(
+        activeSpaceId,
+        state.meta.email,
+        state.meta.displayName,
+        state.meta.isRegistered
+      );
+      state = empty;
+      persistSpace();
+      closePrivacyAccountModal();
+      syncAllModulesFromState();
+      showToast('Current space reset to empty default');
+    }
+
+    // =========================================================================
+    // 3. TAB & SUB-TAB NAVIGATION
+    // =========================================================================
+    function switchMainTab(tab) {
+      const allTabs = ['home', 'tracker', 'ai-diary', 'relax-sounds', 'mood'];
+      allTabs.forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`nav-${t}`);
+        const label = btn.querySelector('.nav-label');
+        if (t === tab) {
+          btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#38BDF8] text-[#050814] font-display text-xs font-bold transition';
+          label.classList.remove('hidden');
+        } else {
+          btn.className = 'flex items-center gap-1.5 px-2.5 py-2 rounded-full text-[#8FA3C8] hover:text-white font-display text-xs font-bold transition';
+          label.classList.add('hidden');
+        }
+      });
+      document.getElementById('main-scroll-area').scrollTop = 0;
+      if (tab === 'tracker') updateTrackerDialPreview();
+      if (tab === 'ai-diary') scrollChatToBottom();
+      lucide.createIcons();
+    }
+
+    function switchAiDiarySubtab(sub) {
+      const isAi = sub === 'ai';
+      document.getElementById('subpanel-ai').classList.toggle('hidden', !isAi);
+      document.getElementById('subpanel-diary').classList.toggle('hidden', isAi);
+      document.getElementById('subtab-ai-btn').className = isAi
+        ? 'py-2 rounded-full text-xs font-display font-bold bg-[#38BDF8] text-[#050814] transition'
+        : 'py-2 rounded-full text-xs font-display font-bold text-[#8FA3C8] hover:text-white transition';
+      document.getElementById('subtab-diary-btn').className = !isAi
+        ? 'py-2 rounded-full text-xs font-display font-bold bg-[#38BDF8] text-[#050814] transition'
+        : 'py-2 rounded-full text-xs font-display font-bold text-[#8FA3C8] hover:text-white transition';
+      if (isAi) scrollChatToBottom();
+      lucide.createIcons();
+    }
+
+    function switchRelaxSoundsSubtab(sub) {
+      const isRelax = sub === 'relax';
+      document.getElementById('subpanel-relax').classList.toggle('hidden', !isRelax);
+      document.getElementById('subpanel-sounds').classList.toggle('hidden', isRelax);
+      document.getElementById('subtab-relax-btn').className = isRelax
+        ? 'py-2 rounded-full text-xs font-display font-bold bg-[#38BDF8] text-[#050814] transition'
+        : 'py-2 rounded-full text-xs font-display font-bold text-[#8FA3C8] hover:text-white transition';
+      document.getElementById('subtab-sounds-btn').className = !isRelax
+        ? 'py-2 rounded-full text-xs font-display font-bold bg-[#38BDF8] text-[#050814] transition'
+        : 'py-2 rounded-full text-xs font-display font-bold text-[#8FA3C8] hover:text-white transition';
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 4. TIME UTILITIES & CONSISTENCY CALCULATIONS
+    // =========================================================================
+    function parseTimeToMins(str) {
+      if (!str || !str.includes(':')) return 0;
+      const [h, m] = str.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function formatMinsTo24h(totalMins) {
+      const wrapped = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+      const h = String(Math.floor(wrapped / 60)).padStart(2, '0');
+      const m = String(wrapped % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    function addMinsToTime24h(timeStr, delta) {
+      return formatMinsTo24h(parseTimeToMins(timeStr) + delta);
+    }
+
+    function formatTo12h(timeStr) {
+      if (!timeStr) return 'Not set';
+      const [h, m] = timeStr.split(':').map(Number);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 || 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    function calcDurationHours(sleepTime, wakeTime) {
+      let diff = parseTimeToMins(wakeTime) - parseTimeToMins(sleepTime);
+      if (diff <= 0) diff += 1440;
+      return Math.round((diff / 60) * 10) / 10;
+    }
+
+    function calcScheduleConsistency(sessions) {
+      if (!sessions || sessions.length === 0) return null;
+      if (sessions.length === 1) return 100;
+      const normalizedBeds = sessions.map(s => {
+        let m = parseTimeToMins(s.sleepTime);
+        if (m < 720) m += 1440;
+        return m;
+      });
+      const avg = normalizedBeds.reduce((a, b) => a + b, 0) / normalizedBeds.length;
+      const avgDeviation = normalizedBeds.reduce((a, b) => a + Math.abs(b - avg), 0) / normalizedBeds.length;
+      return Math.max(25, Math.min(100, Math.round(100 - avgDeviation / 2.2)));
+    }
+
+    // =========================================================================
+    // 5. MODULE 6 (SLEEP PROGRESS REPORT) & MODULE 5 (SMART REMINDERS)
+    // =========================================================================
+    function setProgressPeriod(period) {
+      if (!state) return;
+      state.progressPeriod = period;
+      persistSpace();
+      const wBtn = document.getElementById('report-btn-week');
+      const mBtn = document.getElementById('report-btn-month');
+      wBtn.className = period === 'week'
+        ? 'px-3 py-1 rounded-full text-[11px] font-semibold bg-[#38BDF8] text-[#050814] transition'
+        : 'px-3 py-1 rounded-full text-[11px] font-semibold text-[#8FA3C8] hover:text-white transition';
+      mBtn.className = period === 'month'
+        ? 'px-3 py-1 rounded-full text-[11px] font-semibold bg-[#38BDF8] text-[#050814] transition'
+        : 'px-3 py-1 rounded-full text-[11px] font-semibold text-[#8FA3C8] hover:text-white transition';
+      renderHomeAndProgress();
+    }
+
+    function renderHomeAndProgress() {
+      if (!state) return;
+      document.getElementById('home-user-name').textContent = state.meta.displayName || 'Guest Session';
+      document.getElementById('home-user-email').textContent = state.meta.isRegistered
+        ? state.meta.email
+        : 'Guest mode • Register email for private account';
+
+      const pillLabel = document.getElementById('privacy-status-label');
+      pillLabel.textContent = state.meta.isRegistered ? state.meta.email : 'Guest Mode';
+
+      const sessions = state.sleepSessions;
+      const moods = state.moodEntries;
+
+      if (!sessions.length && !moods.length) {
+        document.getElementById('metric-sleep-score').textContent = '--';
+        document.getElementById('metric-score-delta').textContent = '';
+        document.getElementById('metric-avg-duration').textContent = '--';
+        document.getElementById('metric-dur-delta').textContent = '';
+        document.getElementById('metric-consistency').textContent = '--';
+        document.getElementById('metric-cons-delta').textContent = '';
+        document.getElementById('metric-avg-stress').textContent = '--';
+        document.getElementById('metric-stress-delta').textContent = '';
+
+        drawHomeArcs([0, 0, 0, 0]);
+        document.getElementById('comp-recent-val').textContent = 'No logs';
+        document.getElementById('comp-recent-sub').textContent = '0 sessions';
+        document.getElementById('comp-prior-val').textContent = 'No logs';
+        document.getElementById('comp-delta-badge').textContent = '--';
+        document.getElementById('progress-highlights-box').innerHTML =
+          `<p class="text-[11px] text-[#8FA3C8]">Empty default state: log sleep sessions, diary habits, or mood check-ins to generate your weekly AI summary.</p>`;
+        renderSmartReminders();
+        return;
+      }
+
+      const windowSize = state.progressPeriod === 'week' ? 7 : 30;
+      const recentSlice = sessions.slice(-windowSize);
+      const priorSlice = sessions.slice(-windowSize * 2, -windowSize);
+
+      const avgDur = recentSlice.length
+        ? recentSlice.reduce((a, b) => a + b.duration, 0) / recentSlice.length
+        : 0;
+      const consistency = calcScheduleConsistency(recentSlice) ?? 0;
+      const avgStress = moods.length
+        ? moods.slice(-windowSize).reduce((a, b) => a + b.stress, 0) / moods.slice(-windowSize).length
+        : null;
+
+      const sleepScore = recentSlice.length
+        ? Math.min(99, Math.round((avgDur / 8) * 55 + (consistency / 100) * 45))
+        : 0;
+
+      const hrs = Math.floor(avgDur);
+      const mins = Math.round((avgDur - hrs) * 60);
+
+      document.getElementById('metric-sleep-score').textContent = recentSlice.length ? `${sleepScore}%` : '--';
+      document.getElementById('metric-score-delta').textContent = recentSlice.length ? `${recentSlice.length}n` : '';
+      document.getElementById('metric-avg-duration').textContent = recentSlice.length ? `${hrs}h ${mins}m` : '--';
+      document.getElementById('metric-dur-delta').textContent = 'avg';
+      document.getElementById('metric-consistency').textContent = recentSlice.length ? `${consistency}%` : '--';
+      document.getElementById('metric-cons-delta').textContent = 'sync';
+      document.getElementById('metric-avg-stress').textContent = avgStress !== null ? `${avgStress.toFixed(1)}/10` : '--';
+      document.getElementById('metric-stress-delta').textContent = moods.length ? `${moods.length}m` : '';
+      drawHomeArcs([
+        sleepScore,
+        Math.min(100, Math.round((avgDur / 8.5) * 100)),
+        consistency,
+        avgStress !== null ? Math.max(10, Math.min(100, Math.round((10 - avgStress) * 10))) : 0
+      ]);
+
+      if (recentSlice.length) {
+        document.getElementById('comp-recent-val').textContent = `${avgDur.toFixed(1)} hrs avg`;
+        document.getElementById('comp-recent-sub').textContent = `${recentSlice.length} session(s) (${state.progressPeriod})`;
+      } else {
+        document.getElementById('comp-recent-val').textContent = 'No sleep logs';
+        document.getElementById('comp-recent-sub').textContent = '0 sessions';
+      }
+
+      if (priorSlice.length) {
+        const priorAvg = priorSlice.reduce((a, b) => a + b.duration, 0) / priorSlice.length;
+        const diff = avgDur - priorAvg;
+        document.getElementById('comp-prior-val').textContent = `${priorAvg.toFixed(1)} hrs avg`;
+        document.getElementById('comp-delta-badge').textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(1)}h vs prior`;
+      } else {
+        document.getElementById('comp-prior-val').textContent = 'Baseline building';
+        document.getElementById('comp-delta-badge').textContent = 'Need more prior logs';
+      }
+
+      const improvements = [];
+      const focusAreas = [];
+      if (avgDur >= 7) improvements.push(`Average duration (${avgDur.toFixed(1)}h) meets healthy adult targets.`);
+      else if (recentSlice.length) focusAreas.push(`Average sleep is ${avgDur.toFixed(1)}h — aim closer to 7–9 hours.`);
+
+      if (consistency >= 75) improvements.push(`Schedule consistency is steady at ${consistency}%.`);
+      else if (recentSlice.length > 1) focusAreas.push(`Bedtime consistency is ${consistency}% — try keeping sleep times closer.`);
+
+      const lateCaffeine = state.diaryEntries.filter(d => d.caffeine === 'After 2 PM' || d.caffeine === 'Late Evening').length;
+      if (lateCaffeine > 0) focusAreas.push(`${lateCaffeine} diary entry(ies) noted afternoon/evening caffeine.`);
+
+      document.getElementById('progress-highlights-box').innerHTML = `
+        <p class="font-display text-[11px] font-bold text-[#7DD3FC]">AI Weekly Summary</p>
+        <p class="text-[11px] text-[#C7D7F5]">
+          ${improvements.length ? improvements.join(' ') : 'Keep logging consistently to highlight positive sleep trends.'}
+          ${focusAreas.length ? ' ' + focusAreas.join(' ') : ''}
+        </p>
+      `;
+
+      renderSmartReminders();
+    }
+
+    function drawHomeArcs(percentages) {
+      const svg = document.getElementById('home-concentric-arcs');
+      const configs = [
+        { r: 58, color: '#38BDF8' },
+        { r: 45, color: '#60A5FA' },
+        { r: 32, color: '#818CF8' },
+        { r: 19, color: '#22D3EE' }
+      ];
+      const cx = 18;
+      const cy = 75;
+      let html = '';
+
+      configs.forEach((cfg, idx) => {
+        const pct = Math.max(0, Math.min(100, percentages[idx] || 0));
+        const startA = -78;
+        const maxSweep = 156;
+        const activeSweep = (pct / 100) * maxSweep;
+        html += `<path d="${describeSvgArc(cx, cy, cfg.r, startA, startA + maxSweep)}" fill="none" stroke="rgba(143,163,200,0.14)" stroke-width="8" stroke-linecap="round" />`;
+        if (pct > 0) {
+          html += `<path d="${describeSvgArc(cx, cy, cfg.r, startA, startA + activeSweep)}" fill="none" stroke="${cfg.color}" stroke-width="8" stroke-linecap="round" />`;
+        }
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function polarPoint(cx, cy, r, angleDeg) {
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function describeSvgArc(cx, cy, r, startAngle, endAngle) {
+      const start = polarPoint(cx, cy, r, endAngle);
+      const end = polarPoint(cx, cy, r, startAngle);
+      const largeArc = endAngle - startAngle <= 180 ? '0' : '1';
+      return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+    }
+
+    function refreshProgressReport(notify) {
+      renderHomeAndProgress();
+      if (notify) showToast('Progress report & AI summary updated');
+    }
+
+    function renderSmartReminders() {
+      if (!state) return;
+      const { bedtime, waketime, cutoffMins, enabled, streak } = state.reminders;
+      const dot = document.getElementById('home-reminder-dot');
+      dot.classList.toggle('hidden', !(enabled && bedtime));
+
+      document.getElementById('rem-streak-label').textContent = `${streak || 0}-day streak`;
+
+      if (!bedtime) {
+        document.getElementById('rem-display-cutoff').textContent = 'Not set';
+        document.getElementById('rem-display-bed').textContent = 'Not set';
+        document.getElementById('rem-display-wake').textContent = 'Not set';
+        document.getElementById('onboarding-status-sub').textContent = 'Empty default state • Private per-email storage';
+        document.getElementById('ai-routine-steps').innerHTML =
+          'Set your bedtime, wake time, and screen-time reminder to generate a personalized routine.';
+        return;
+      }
+
+      const cutoffTime = addMinsToTime24h(bedtime, -cutoffMins);
+      const windDownTime = addMinsToTime24h(bedtime, -20);
+
+      document.getElementById('rem-display-cutoff').textContent = formatTo12h(cutoffTime);
+      document.getElementById('rem-display-bed').textContent = formatTo12h(bedtime);
+      document.getElementById('rem-display-wake').textContent = formatTo12h(waketime || '07:00');
+      document.getElementById('onboarding-status-sub').textContent = `Target bedtime ${formatTo12h(bedtime)}`;
+
+      const lastStress = state.moodEntries.length ? state.moodEntries[state.moodEntries.length - 1].stress : null;
+      const midStep = lastStress !== null && lastStress >= 6
+        ? `${formatTo12h(windDownTime)} — Guided breathing to lower stress (${lastStress}/10)`
+        : `${formatTo12h(windDownTime)} — Dim blue lights & prep for sleep`;
+
+      const steps = [
+        `${formatTo12h(cutoffTime)} — Reduce screen time (${cutoffMins}m before bed)`,
+        midStep,
+        `${formatTo12h(bedtime)} — Target lights-out time`
+      ];
+
+      document.getElementById('ai-routine-steps').innerHTML = steps.map(s => `
+        <div class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] mt-1.5 shrink-0"></span>
+          <span class="text-[#C7D7F5]">${escapeHtml(s)}</span>
+        </div>
+      `).join('');
+    }
+
+    function openReminderModal() {
+      if (!state) return;
+      document.getElementById('cfg-bedtime').value = state.reminders.bedtime || '23:00';
+      document.getElementById('cfg-waketime').value = state.reminders.waketime || '07:00';
+      document.getElementById('cfg-cutoff-mins').value = String(state.reminders.cutoffMins || 45);
+      document.getElementById('cfg-enabled').checked = Boolean(state.reminders.enabled);
+      document.getElementById('reminder-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeReminderModal() {
+      document.getElementById('reminder-modal').classList.add('hidden');
+    }
+
+    function saveReminderConfig(e) {
+      e.preventDefault();
+      if (!state) return;
+      state.reminders.bedtime = document.getElementById('cfg-bedtime').value;
+      state.reminders.waketime = document.getElementById('cfg-waketime').value;
+      state.reminders.cutoffMins = parseInt(document.getElementById('cfg-cutoff-mins').value, 10);
+      state.reminders.enabled = document.getElementById('cfg-enabled').checked;
+      state.reminders.streak = Math.max(1, state.reminders.streak || 1);
+
+      document.getElementById('input-sleep-time').value = state.reminders.bedtime;
+      document.getElementById('input-wake-time').value = state.reminders.waketime;
+
+      persistSpace();
+      renderSmartReminders();
+      updateTrackerDialPreview();
+      closeReminderModal();
+      showToast('Smart sleep reminder & AI routine saved');
+    }
+
+    // =========================================================================
+    // 6. MODULE 1: SMART SLEEP TRACKER
+    // =========================================================================
+    function updateTrackerDialPreview() {
+      const sleepVal = document.getElementById('input-sleep-time').value;
+      const wakeVal = document.getElementById('input-wake-time').value;
+      const arc = document.getElementById('tracker-dial-arc');
+
+      if (!sleepVal || !wakeVal) {
+        document.getElementById('tracker-dial-hrs').textContent = '00';
+        document.getElementById('tracker-dial-mins').textContent = '00min';
+        arc.setAttribute('d', '');
+        return;
+      }
+
+      let diffMins = parseTimeToMins(wakeVal) - parseTimeToMins(sleepVal);
+      if (diffMins <= 0) diffMins += 1440;
+
+      const hrs = Math.floor(diffMins / 60);
+      const mins = diffMins % 60;
+      document.getElementById('tracker-dial-hrs').textContent = String(hrs).padStart(2, '0');
+      document.getElementById('tracker-dial-mins').textContent = `${String(mins).padStart(2, '0')}min`;
+
+      const startAngle = (parseTimeToMins(sleepVal) / 1440) * 360;
+      const sweep = Math.min(352, Math.max(18, (diffMins / 1440) * 360));
+      arc.setAttribute('d', describeSvgArc(100, 100, 80, startAngle, startAngle + sweep));
+    }
+
+    function logSleepSession() {
+      if (!state) return;
+      const sleepTime = document.getElementById('input-sleep-time').value;
+      const wakeTime = document.getElementById('input-wake-time').value;
+      if (!sleepTime || !wakeTime) {
+        showToast('Select both Sleep Time and Wake Time');
+        return;
+      }
+
+      const duration = calcDurationHours(sleepTime, wakeTime);
+      const now = new Date();
+      const entry = {
+        id: Date.now(),
+        label: now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }),
+        shortDay: now.toLocaleDateString([], { weekday: 'short' }),
+        sleepTime,
+        wakeTime,
+        duration,
+        quality: duration >= 7 ? 4 : 3
+      };
+
+      state.sleepSessions.push(entry);
+      if (state.sleepSessions.length > 30) state.sleepSessions.shift();
+      persistSpace();
+
+      renderTrackerSection();
+      renderHomeAndProgress();
+      showToast(`Saved ${duration}h sleep session`);
+    }
+
+    function setPatternMode(mode) {
+      if (!state) return;
+      state.patternMode = mode;
+      persistSpace();
+      document.getElementById('pattern-btn-weekly').className = mode === 'weekly'
+        ? 'px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#38BDF8] text-[#050814]'
+        : 'px-2.5 py-1 rounded-full text-[10px] font-semibold text-[#8FA3C8]';
+      document.getElementById('pattern-btn-monthly').className = mode === 'monthly'
+        ? 'px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#38BDF8] text-[#050814]'
+        : 'px-2.5 py-1 rounded-full text-[10px] font-semibold text-[#8FA3C8]';
+      renderTrackerSection();
+    }
+
+    function renderTrackerSection() {
+      if (!state) return;
+      const sessions = state.sleepSessions;
+      const chart = document.getElementById('tracker-pattern-chart');
+      const analysisEl = document.getElementById('ai-tracker-analysis');
+      const listEl = document.getElementById('sleep-history-list');
+      const cons = calcScheduleConsistency(sessions);
+
+      document.getElementById('tracker-consistency-label').textContent = cons !== null ? `Consistency: ${cons}%` : 'Consistency: --';
+
+      if (!sessions.length) {
+        chart.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-[#8FA3C8]">No sleep sessions logged yet</div>`;
+        analysisEl.textContent = 'No sleep sessions recorded yet. Log your sleep and wake times to detect irregular bedtimes, short sleep windows, or schedule drift.';
+        listEl.innerHTML = `<div class="rounded-2xl bg-[#0E152B] border border-[#60A5FA]/15 p-3.5 text-center text-xs text-[#8FA3C8]">No recorded sleep history yet.</div>`;
+        return;
+      }
+
+      const slice = state.patternMode === 'weekly' ? sessions.slice(-7) : sessions.slice(-30);
+      chart.innerHTML = slice.map((s, idx) => {
+        const pct = Math.max(15, Math.min(100, Math.round((s.duration / 10) * 100)));
+        const barColor = s.duration >= 7 ? 'bg-[#38BDF8]' : 'bg-[#818CF8]';
+        return `
+          <div class="flex-1 flex flex-col items-center h-full justify-end min-w-0">
+            <span class="text-[10px] font-semibold text-[#C7D7F5] mb-1">${s.duration}h</span>
+            <div class="w-full max-w-[24px] rounded-t-lg ${barColor} transition-all duration-300" style="height:${pct}%"></div>
+            <span class="text-[9px] text-[#8FA3C8] mt-1 truncate w-full text-center">${state.patternMode === 'weekly' ? escapeHtml(s.shortDay) : '#' + (idx + 1)}</span>
+          </div>
+        `;
+      }).join('');
+
+      if (sessions.length < 2) {
+        analysisEl.textContent = `1 session logged (${sessions[0].duration}h from ${formatTo12h(sessions[0].sleepTime)} to ${formatTo12h(sessions[0].wakeTime)}). Log at least 2 sessions to evaluate bedtime consistency and irregular habits.`;
+      } else {
+        const beds = sessions.map(s => {
+          let m = parseTimeToMins(s.sleepTime);
+          if (m < 720) m += 1440;
+          return m;
+        });
+        const spread = Math.max(...beds) - Math.min(...beds);
+        const shortNights = sessions.filter(s => s.duration < 6.5).length;
+        const notes = [];
+        if (spread > 60) notes.push(`Bedtimes vary by ${spread} minutes across logged nights, indicating schedule irregularity.`);
+        else notes.push(`Bedtime variation is ${spread} minutes, showing steady timing.`);
+        if (shortNights > 0) notes.push(`${shortNights} session(s) were under 6.5 hours.`);
+        analysisEl.textContent = notes.join(' ');
+      }
+
+      listEl.innerHTML = [...sessions].reverse().slice(0, 8).map(s => `
+        <div class="rounded-2xl bg-[#0E152B] border border-[#60A5FA]/15 px-3.5 py-2.5 flex items-center justify-between">
+          <div>
+            <p class="font-display text-xs font-bold text-[#E6EEFF]">${escapeHtml(s.label)}</p>
+            <p class="text-[11px] text-[#8FA3C8]">${formatTo12h(s.sleepTime)} → ${formatTo12h(s.wakeTime)}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-[#182447] text-[#38BDF8] font-display text-xs font-bold">${s.duration}h</span>
+        </div>
+      `).join('');
+    }
+    // =========================================================================
+    // 7. MODULE 2: NLP AI SLEEP ASSISTANT
+    // =========================================================================
+    function renderNlpChat() {
+      const feed = document.getElementById('nlp-chat-feed');
+      if (!state || !state.chatMessages.length) {
+        feed.innerHTML = `
+          <div class="rounded-2xl bg-[#131D3A]/80 border border-[#60A5FA]/15 p-3.5 text-center space-y-1 my-6">
+            <p class="font-display text-xs font-bold text-[#7DD3FC]">NLP Sleep Assistant Ready</p>
+            <p class="text-[11px] text-[#8FA3C8] leading-relaxed">
+              Ask about sleep difficulties, habits, or sleep science. No pre-filled chat history.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = state.chatMessages.map(msg => {
+        if (msg.sender === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[82%] rounded-2xl rounded-br-sm bg-[#38BDF8] text-[#050814] px-3.5 py-2 text-xs font-semibold leading-relaxed">
+                ${escapeHtml(msg.text)}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex items-start gap-2">
+            <div class="w-7 h-7 rounded-full bg-[#182447] border border-[#38BDF8]/30 text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="moon-star" class="w-3.5 h-3.5"></i>
+            </div>
+            <div class="max-w-[84%] rounded-2xl rounded-bl-sm bg-[#131D3A] border border-[#60A5FA]/20 text-[#E6EEFF] px-3.5 py-2.5 text-xs leading-relaxed space-y-2">
+              <p>${escapeHtml(msg.text)}</p>
+              ${msg.suggestedBedtime ? `
+                <button type="button" onclick="applyRecommendedBedtime('${msg.suggestedBedtime}')" class="px-2.5 py-1 rounded-full bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 border border-[#38BDF8]/30 text-[10px] font-semibold text-[#7DD3FC]">
+                  Set ${formatTo12h(msg.suggestedBedtime)} Bedtime Reminder
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      scrollChatToBottom();
+      lucide.createIcons();
+    }
+
+    function scrollChatToBottom() {
+      const feed = document.getElementById('nlp-chat-feed');
+      if (feed) feed.scrollTop = feed.scrollHeight;
+    }
+
+    function applyRecommendedBedtime(bedtime24) {
+      if (!state) return;
+      state.reminders.bedtime = bedtime24;
+      if (!state.reminders.waketime) state.reminders.waketime = '07:00';
+      state.reminders.enabled = true;
+      persistSpace();
+      renderSmartReminders();
+      showToast(`Bedtime reminder set to ${formatTo12h(bedtime24)}`);
+    }
+
+    function sendQuickNlpPrompt(text) {
+      if (!state) {
+        openAuthGate('register');
+        return;
+      }
+      document.getElementById('nlp-chat-input').value = text;
+      handleNlpChatSubmit(new Event('submit'));
+    }
+
+    function clearAiChat() {
+      if (!state) return;
+      state.chatMessages = [];
+      persistSpace();
+      renderNlpChat();
+      showToast('Chat cleared');
+    }
+
+    function runNlpSleepEngine(userText) {
+      const lower = userText.toLowerCase();
+      const detectedTopics = [];
+      if (/racing|thought|overthink|anxious|worry|stress/.test(lower)) detectedTopics.push('racing thoughts / stress');
+      if (/caffeine|coffee|tea|matcha|cola|late/.test(lower)) detectedTopics.push('caffeine / timing');
+      if (/screen|phone|tv|blue light|scroll/.test(lower)) detectedTopics.push('screen exposure');
+      if (/wake|waking|3 am|midnight|insomnia|fall asleep/.test(lower)) detectedTopics.push('sleep onset / awakenings');
+      if (/schedule|irregular|shift|time|routine/.test(lower)) detectedTopics.push('schedule consistency');
+
+      const hasHistory = state.sleepSessions.length > 0 || state.diaryEntries.length > 0 || state.moodEntries.length > 0;
+      const contextPrefix = hasHistory
+        ? `Based on your ${state.sleepSessions.length} sleep log(s) and ${state.diaryEntries.length} diary entry(ies): `
+        : `Since your sleep log is starting fresh today: `;
+
+      if (detectedTopics.includes('racing thoughts / stress')) {
+        return {
+          text: `${contextPrefix}For racing thoughts at night, try a 5-minute brain dump earlier in the evening, pair 4-7-8 breathing in the Relax tab, and avoid problem-solving in bed.`,
+          suggestedBedtime: '23:00'
+        };
+      }
+      if (detectedTopics.includes('caffeine / timing')) {
+        return {
+          text: `${contextPrefix}Caffeine has a half-life of roughly 5–7 hours and can lighten deep sleep even if you fall asleep. Keeping caffeine earlier in the day and logging it in your Sleep Diary helps spot patterns.`,
+          suggestedBedtime: '23:15'
+        };
+      }
+      if (detectedTopics.includes('screen exposure')) {
+        return {
+          text: `${contextPrefix}Bright screens and stimulating feeds near bedtime delay melatonin release. Turning off screens 30–60 minutes before bed in Smart Sleep Reminders supports smoother wind-down.`,
+          suggestedBedtime: '22:45'
+        };
+      }
+      if (detectedTopics.includes('sleep onset / awakenings')) {
+        return {
+          text: `${contextPrefix}Brief night awakenings are common between sleep cycles. Keep room lighting low, avoid clock-watching, and use calm brown noise or rain sounds if restless.`,
+          suggestedBedtime: '23:00'
+        };
+      }
+      return {
+        text: `${contextPrefix}Most adults benefit from 7–9 hours of sleep and a consistent wake-up time. Regular logs across your Sleep Tracker, Diary, and Mood check-ins make tailored insights more accurate.`,
+        suggestedBedtime: '23:00'
+      };
+    }
+
+    function handleNlpChatSubmit(e) {
+      e.preventDefault();
+      if (!state) {
+        openAuthGate('register');
+        return;
+      }
+      const input = document.getElementById('nlp-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.chatMessages.push({ sender: 'user', text });
+      input.value = '';
+      renderNlpChat();
+
+      const feed = document.getElementById('nlp-chat-feed');
+      feed.insertAdjacentHTML('beforeend', `
+        <div id="nlp-typing" class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-[#182447] text-[#38BDF8] flex items-center justify-center">
+            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+          </div>
+          <div class="rounded-2xl bg-[#131D3A] border border-[#60A5FA]/20 px-3.5 py-2.5 flex gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] typing-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] typing-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] typing-dot"></span>
+          </div>
+        </div>
+      `);
+      scrollChatToBottom();
+      lucide.createIcons();
+
+      setTimeout(() => {
+        document.getElementById('nlp-typing')?.remove();
+        const response = runNlpSleepEngine(text);
+        state.chatMessages.push({
+          sender: 'ai',
+          text: response.text,
+          suggestedBedtime: response.suggestedBedtime
+        });
+        persistSpace();
+        renderNlpChat();
+      }, 450);
+    }
+
+    // =========================================================================
+    // 8. MODULE 4: SLEEP DIARY & AI HABIT ANALYSIS
+    // =========================================================================
+    function selectDiaryRating(r) {
+      draftDiaryRating = r;
+      document.querySelectorAll('.diary-rate-btn').forEach((btn, idx) => {
+        if (idx + 1 === r) {
+          btn.className = 'diary-rate-btn py-1.5 rounded-xl text-xs font-bold bg-[#38BDF8] text-[#050814]';
+        } else {
+          btn.className = 'diary-rate-btn py-1.5 rounded-xl text-xs font-bold bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15';
+        }
+      });
+    }
+
+    function toggleDiaryActivityChip(btn, activityName) {
+      if (draftDiaryActivities.includes(activityName)) {
+        draftDiaryActivities = draftDiaryActivities.filter(a => a !== activityName);
+        btn.className = 'diary-act-btn px-2.5 py-1 rounded-full text-[11px] bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15';
+      } else {
+        draftDiaryActivities.push(activityName);
+        btn.className = 'diary-act-btn px-2.5 py-1 rounded-full text-[11px] bg-[#38BDF8] text-[#050814] font-semibold';
+      }
+    }
+
+    function saveSleepDiaryEntry(e) {
+      e.preventDefault();
+      if (!state) return;
+      const caffeine = document.getElementById('diary-caffeine-select').value;
+      const stress = parseInt(document.getElementById('diary-stress-input').value, 10);
+      const notes = document.getElementById('diary-notes-input').value.trim();
+
+      state.diaryEntries.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString([], { month: 'short', day: 'numeric' }),
+        rating: draftDiaryRating,
+        caffeine,
+        stress,
+        activities: draftDiaryActivities.length ? [...draftDiaryActivities] : ['None'],
+        notes: notes || 'Daily sleep diary log.'
+      });
+
+      document.getElementById('diary-notes-input').value = '';
+      draftDiaryActivities = [];
+      document.querySelectorAll('.diary-act-btn').forEach(b => {
+        b.className = 'diary-act-btn px-2.5 py-1 rounded-full text-[11px] bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15';
+      });
+
+      persistSpace();
+      renderSleepDiary();
+      renderHomeAndProgress();
+      showToast('Sleep diary entry saved');
+    }
+
+    function renderSleepDiary() {
+      if (!state) return;
+      const entries = state.diaryEntries;
+      const analysisEl = document.getElementById('ai-diary-analysis');
+      const listEl = document.getElementById('diary-history-list');
+
+      if (!entries.length) {
+        analysisEl.textContent = 'No diary entries logged yet. Add daily entries to identify habits associated with poorer sleep.';
+        listEl.innerHTML = `<div class="rounded-2xl bg-[#0E152B] border border-[#60A5FA]/15 p-3.5 text-center text-xs text-[#8FA3C8]">Sleep diary is currently empty.</div>`;
+        return;
+      }
+      const poorEntries = entries.filter(e => e.rating <= 2);
+      const lateCaff = entries.filter(e => e.caffeine === 'After 2 PM' || e.caffeine === 'Late Evening').length;
+      const screenInBed = entries.filter(e => e.activities.includes('Phone / Screen in Bed')).length;
+
+      const insights = [`Logged ${entries.length} diary entry(ies).`];
+      if (poorEntries.length) insights.push(`${poorEntries.length} entry(ies) rated 2★ or lower.`);
+      if (lateCaff) insights.push(`${lateCaff} entry(ies) had caffeine after 2 PM or in the evening.`);
+      if (screenInBed) insights.push(`${screenInBed} entry(ies) included phone/screen use in bed.`);
+      analysisEl.textContent = insights.join(' ');
+
+      listEl.innerHTML = entries.slice(0, 8).map(item => `
+        <div class="rounded-2xl bg-[#0E152B] border border-[#60A5FA]/15 p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-xs font-bold text-[#E6EEFF]">${escapeHtml(item.date)}</span>
+            <span class="text-xs font-bold text-[#38BDF8]">${'★'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</span>
+          </div>
+          <div class="flex flex-wrap gap-1 text-[10px]">
+            <span class="px-2 py-0.5 rounded-full bg-[#182447] text-[#7DD3FC]">Caffeine: ${escapeHtml(item.caffeine)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#182447] text-[#93C5FD]">Stress ${item.stress}/10</span>
+            ${item.activities.map(a => `<span class="px-2 py-0.5 rounded-full bg-[#131D3A] text-[#8FA3C8]">${escapeHtml(a)}</span>`).join('')}
+          </div>
+          <p class="text-[11px] text-[#C7D7F5]">${escapeHtml(item.notes)}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. MODULE 3 (RELAXATION & MEDITATION) & MODULE 7 (AMBIENT SOUNDS)
+    // =========================================================================
+    const BREATH_MODES = {
+      '478': [
+        { phase: 'Inhale', secs: 4, scale: 1.38 },
+        { phase: 'Hold', secs: 7, scale: 1.38 },
+        { phase: 'Exhale', secs: 8, scale: 1.0 }
+      ],
+      'box': [
+        { phase: 'Inhale', secs: 4, scale: 1.35 },
+        { phase: 'Hold', secs: 4, scale: 1.35 },
+        { phase: 'Exhale', secs: 4, scale: 1.0 },
+        { phase: 'Hold', secs: 4, scale: 1.0 }
+      ],
+      'sigh': [
+        { phase: 'Inhale', secs: 3, scale: 1.3 },
+        { phase: 'Top-Up', secs: 2, scale: 1.44 },
+        { phase: 'Long Exhale', secs: 6, scale: 1.0 }
+      ]
+    };
+
+    const breathState = {
+      mode: '478',
+      running: false,
+      cueOn: true,
+      cycles: 0,
+      stepIdx: 0,
+      secLeft: 4,
+      timerId: null
+    };
+
+    function setBreathingMode(mode) {
+      if (breathState.running) toggleBreathingGuide();
+      breathState.mode = mode;
+      ['478', 'box', 'sigh'].forEach(m => {
+        const btn = document.getElementById(`breath-mode-${m}`);
+        btn.className = m === mode
+          ? 'px-3 py-1 rounded-full text-[11px] font-semibold bg-[#38BDF8] text-[#050814]'
+          : 'px-3 py-1 rounded-full text-[11px] font-semibold bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15';
+      });
+      const first = BREATH_MODES[mode][0];
+      document.getElementById('breathing-phase-text').textContent = first.phase;
+      document.getElementById('breathing-sec-text').textContent = `${first.secs}s`;
+      document.getElementById('breathing-orb').style.transform = 'scale(1)';
+    }
+
+    function toggleBreathCue() {
+      breathState.cueOn = !breathState.cueOn;
+      document.getElementById('breath-cue-text').textContent = breathState.cueOn ? 'Cue On' : 'Cue Off';
+      document.getElementById('breath-cue-icon').setAttribute('data-lucide', breathState.cueOn ? 'volume-2' : 'volume-x');
+      lucide.createIcons();
+    }
+
+    function playBreathTone(freq) {
+      if (!breathState.cueOn) return;
+      try {
+        const ctx = ensureAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.95);
+      } catch (_) {}
+    }
+
+    function toggleBreathingGuide() {
+      const btn = document.getElementById('breathing-toggle-btn');
+      if (breathState.running) {
+        breathState.running = false;
+        clearInterval(breathState.timerId);
+        document.getElementById('breathing-orb').style.transitionDuration = '0.4s';
+        document.getElementById('breathing-orb').style.transform = 'scale(1)';
+        const first = BREATH_MODES[breathState.mode][0];
+        document.getElementById('breathing-phase-text').textContent = first.phase;
+        document.getElementById('breathing-sec-text').textContent = `${first.secs}s`;
+        btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i><span>Start Guided Breathing</span>`;
+        lucide.createIcons();
+        return;
+      }
+
+      breathState.running = true;
+      breathState.stepIdx = 0;
+      btn.innerHTML = `<i data-lucide="square" class="w-4 h-4"></i><span>Stop Breathing</span>`;
+      lucide.createIcons();
+
+      applyBreathStep();
+      breathState.timerId = setInterval(() => {
+        breathState.secLeft--;
+        if (breathState.secLeft <= 0) {
+          const steps = BREATH_MODES[breathState.mode];
+          breathState.stepIdx = (breathState.stepIdx + 1) % steps.length;
+          if (breathState.stepIdx === 0) {
+            breathState.cycles++;
+            document.getElementById('breathing-cycle-count').textContent = breathState.cycles;
+          }
+          applyBreathStep();
+        } else {
+          document.getElementById('breathing-sec-text').textContent = `${breathState.secLeft}s`;
+        }
+      }, 1000);
+    }
+    function applyBreathStep() {
+      const steps = BREATH_MODES[breathState.mode];
+      const step = steps[breathState.stepIdx];
+      breathState.secLeft = step.secs;
+      const orb = document.getElementById('breathing-orb');
+      orb.style.transitionDuration = `${step.secs}s`;
+      orb.style.transform = `scale(${step.scale})`;
+      document.getElementById('breathing-phase-text').textContent = step.phase;
+      document.getElementById('breathing-sec-text').textContent = `${step.secs}s`;
+      playBreathTone([396, 528, 330, 294][breathState.stepIdx % 4]);
+    }
+
+    function launchRecommendedBreathing() {
+      const latestStress = state?.moodEntries?.length ? state.moodEntries[state.moodEntries.length - 1].stress : 0;
+      setBreathingMode(latestStress >= 6 ? 'sigh' : '478');
+      if (!breathState.running) toggleBreathingGuide();
+    }
+
+    const MEDITATIONS = [
+      { id: 'scan', title: 'Midnight Body Scan', mins: '10 min', tag: 'Tension Relief', summary: 'Release tightness from jaw, shoulders, and legs.' },
+      { id: 'drift', title: 'Deep Blue Drift', mins: '8 min', tag: 'Sleep Onset', summary: 'Slow mental imagery to ease into rest.' },
+      { id: 'unwind', title: 'Evening Unwind', mins: '6 min', tag: 'Wind Down', summary: 'Settle residual daytime mental clutter.' }
+    ];
+    let playingMeditationId = null;
+
+    function renderMeditationsList() {
+      const el = document.getElementById('meditation-list');
+      el.innerHTML = MEDITATIONS.map(m => {
+        const active = playingMeditationId === m.id;
+        return `
+          <div class="rounded-2xl bg-[#0E152B] border ${active ? 'border-[#38BDF8]' : 'border-[#60A5FA]/15'} p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#7DD3FC] text-[10px] font-semibold">${m.tag}</span>
+                <span class="text-[10px] text-[#8FA3C8]">${m.mins}</span>
+              </div>
+              <h4 class="font-display text-xs font-bold text-[#E6EEFF] mt-1">${m.title}</h4>
+              <p class="text-[11px] text-[#8FA3C8] mt-0.5">${m.summary}</p>
+            </div>
+            <button type="button" onclick="toggleMeditation('${m.id}', '${m.title}')" class="w-9 h-9 rounded-full ${active ? 'bg-[#818CF8] text-[#050814]' : 'bg-[#38BDF8] text-[#050814]'} flex items-center justify-center shrink-0">
+              <i data-lucide="${active ? 'pause' : 'play'}" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleMeditation(id, title) {
+      if (playingMeditationId === id) {
+        playingMeditationId = null;
+        stopSoundNode('brown');
+        showToast('Meditation paused');
+      } else {
+        playingMeditationId = id;
+        if (!activeSoundNodes['brown']) startSoundNode('brown');
+        showToast(`Started ${title}`);
+      }
+      syncSoundPill();
+      renderMeditationsList();
+      renderAmbientSoundsList();
+    }
+
+    // --- Web Audio API Sound Synthesizer (Module 7) ---
+    let audioCtx = null;
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    const SOUND_CATALOG = [
+      { id: 'rain', name: 'Rain', desc: 'Steady nocturnal rainfall', icon: 'cloud-rain', volume: 0.5 },
+      { id: 'ocean', name: 'Ocean Waves', desc: 'Slow rolling coastal surf', icon: 'waves', volume: 0.5 },
+      { id: 'forest', name: 'Forest Nature', desc: 'Soft breeze through trees', icon: 'trees', volume: 0.45 },
+      { id: 'white', name: 'White Noise', desc: 'Even full-spectrum masking', icon: 'audio-waveform', volume: 0.35 },
+      { id: 'brown', name: 'Brown Noise', desc: 'Deep low-end rumble', icon: 'radio', volume: 0.5 }
+    ];
+
+    const activeSoundNodes = {};
+    let soundTimerHandle = null;
+
+    function makeNoiseBuffer(ctx, kind) {
+      const len = ctx.sampleRate * 4;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      let prev = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        if (kind === 'white') {
+          ch[i] = white * 0.45;
+        } else if (kind === 'brown' || kind === 'ocean') {
+          ch[i] = (prev + 0.02 * white) / 1.02;
+          prev = ch[i];
+          ch[i] *= 3.2;
+        } else {
+          ch[i] = (prev + 0.1 * white) / 1.1;
+          prev = ch[i];
+          ch[i] *= 1.6;
+        }
+      }
+      return buf;
+    }
+    function startSoundNode(id) {
+      const ctx = ensureAudioContext();
+      const info = SOUND_CATALOG.find(s => s.id === id);
+      const src = ctx.createBufferSource();
+      src.buffer = makeNoiseBuffer(ctx, id);
+      src.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime((info ? info.volume : 0.5) * 0.4, ctx.currentTime);
+
+      if (id === 'rain') {
+        filter.type = 'bandpass';
+        filter.frequency.value = 1000;
+      } else if (id === 'forest') {
+        filter.type = 'bandpass';
+        filter.frequency.value = 480;
+        filter.Q.value = 1.8;
+      } else if (id === 'brown') {
+        filter.type = 'lowpass';
+        filter.frequency.value = 250;
+      } else if (id === 'ocean') {
+        filter.type = 'lowpass';
+        filter.frequency.value = 380;
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.frequency.value = 0.12;
+        lfoGain.gain.value = 0.2;
+        lfo.connect(lfoGain);
+        lfoGain.connect(gain.gain);
+        lfo.start();
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+        activeSoundNodes[id] = { src, gain, lfo };
+        return;
+      } else {
+        filter.type = 'allpass';
+      }
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      activeSoundNodes[id] = { src, gain };
+    }
+
+    function stopSoundNode(id) {
+      const node = activeSoundNodes[id];
+      if (!node) return;
+      try { node.src.stop(); } catch (_) {}
+      if (node.lfo) { try { node.lfo.stop(); } catch (_) {} }
+      delete activeSoundNodes[id];
+    }
+
+    function toggleSoundTrack(id) {
+      if (activeSoundNodes[id]) {
+        stopSoundNode(id);
+      } else {
+        startSoundNode(id);
+        if (state) {
+          state.soundStats[id] = (state.soundStats[id] || 0) + 1;
+          persistSpace();
+        }
+      }
+      syncSoundPill();
+      renderAmbientSoundsList();
+    }
+
+    function adjustSoundVolume(id, val) {
+      const info = SOUND_CATALOG.find(s => s.id === id);
+      if (info) info.volume = parseFloat(val);
+      if (activeSoundNodes[id]) {
+        activeSoundNodes[id].gain.gain.setTargetAtTime(parseFloat(val) * 0.4, ensureAudioContext().currentTime, 0.05);
+      }
+    }
+
+    function syncSoundPill() {
+      const pill = document.getElementById('active-sound-pill');
+      pill.classList.toggle('hidden', Object.keys(activeSoundNodes).length === 0);
+    }
+
+    function renderAmbientSoundsList() {
+      const matchEl = document.getElementById('ai-sound-match-text');
+      const stats = state?.soundStats || {};
+      const sorted = Object.entries(stats).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]);
+
+      if (sorted.length) {
+        const top = SOUND_CATALOG.find(s => s.id === sorted[0][0]);
+        matchEl.textContent = `Based on your listening history, ${top ? top.name : sorted[0][0]} is your top pick (${sorted[0][1]}x).`;
+      } else {
+        matchEl.textContent = 'Play any soundscape to tailor recommendations to your listening habits.';
+      }
+
+      const list = document.getElementById('ambient-sounds-list');
+      list.innerHTML = SOUND_CATALOG.map(s => {
+        const isPlaying = Boolean(activeSoundNodes[s.id]);
+        return `
+          <div class="rounded-2xl bg-[#0E152B] border ${isPlaying ? 'border-[#38BDF8]/60' : 'border-[#60A5FA]/15'} p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl ${isPlaying ? 'bg-[#38BDF8] text-[#050814]' : 'bg-[#131D3A] text-[#38BDF8]'} flex items-center justify-center">
+                  <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-display text-xs font-bold text-[#E6EEFF]">${s.name}</h4>
+                  <p class="text-[10px] text-[#8FA3C8]">${s.desc}</p>
+                </div>
+              </div>
+              <button type="button" onclick="toggleSoundTrack('${s.id}')" class="w-9 h-9 rounded-full ${isPlaying ? 'bg-[#38BDF8] text-[#050814]' : 'bg-[#131D3A] text-[#E6EEFF] border border-[#60A5FA]/20'} flex items-center justify-center">
+                <i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-[#8FA3C8]"></i>
+              <input type="range" min="0" max="1" step="0.02" value="${s.volume}" oninput="adjustSoundVolume('${s.id}', this.value)" class="w-full blue-slider" />
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function playAiRecommendedSound() {
+      const stats = state?.soundStats || {};
+      const sorted = Object.entries(stats).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]);
+      const chosenId = sorted.length ? sorted[0][0] : 'rain';
+      if (!activeSoundNodes[chosenId]) {
+        startSoundNode(chosenId);
+        if (state) {
+          state.soundStats[chosenId] = (state.soundStats[chosenId] || 0) + 1;
+          persistSpace();
+        }
+      }
+      syncSoundPill();
+      renderAmbientSoundsList();
+      const name = SOUND_CATALOG.find(s => s.id === chosenId)?.name || chosenId;
+      showToast(`Playing ${name}`);
+    }
+
+    function setAmbientSleepTimer(minsStr) {
+      clearInterval(soundTimerHandle);
+      const mins = parseInt(minsStr, 10);
+      const box = document.getElementById('sound-timer-status');
+      if (!mins) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      let remaining = mins * 60;
+      box.classList.remove('hidden');
+      const renderClock = () => {
+        const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        document.getElementById('sound-timer-clock').textContent = `${m}:${s}`;
+      };
+      renderClock();
+
+      soundTimerHandle = setInterval(() => {
+        remaining--;
+        renderClock();
+        if (remaining <= 0) {
+          clearInterval(soundTimerHandle);
+          box.classList.add('hidden');
+          document.getElementById('sound-sleep-timer').value = '0';
+          Object.keys(activeSoundNodes).forEach(stopSoundNode);
+          syncSoundPill();
+          renderAmbientSoundsList();
+          showToast('Sleep timer finished — sounds stopped');
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 10. MODULE 8: MOOD & STRESS TRACKER + AI CORRELATION
+    // =========================================================================
+    function pickMoodChoice(mood, defaultStress) {
+      draftMood = mood;
+      draftStress = defaultStress;
+      document.getElementById('mood-stress-slider').value = defaultStress;
+      updateMoodStressReadout(defaultStress);
+
+      document.querySelectorAll('.mood-pick-btn').forEach(btn => {
+        const active = btn.dataset.mood === mood;
+        btn.className = active
+          ? 'mood-pick-btn py-2 rounded-2xl bg-[#38BDF8] text-[#050814] flex flex-col items-center gap-1 transition'
+          : 'mood-pick-btn py-2 rounded-2xl bg-[#070B19] text-[#8FA3C8] border border-[#60A5FA]/15 flex flex-col items-center gap-1 transition';
+      });
+    }
+
+    function updateMoodStressReadout(val) {
+      draftStress = parseInt(val, 10);
+      const label = draftStress <= 3 ? 'Low' : (draftStress <= 6 ? 'Moderate' : 'High');
+      document.getElementById('mood-stress-readout').textContent = `${draftStress} / 10 (${label})`;
+    }
+
+    function saveMoodStressEntry(e) {
+      e.preventDefault();
+      if (!state) return;
+      const note = document.getElementById('mood-note-input').value.trim();
+      const latestSleep = state.sleepSessions.length ? state.sleepSessions[state.sleepSessions.length - 1] : null;
+
+      state.moodEntries.push({
+        id: Date.now(),
+        day: new Date().toLocaleDateString([], { weekday: 'short' }),
+        mood: draftMood,
+        stress: draftStress,
+        sleepDuration: latestSleep ? latestSleep.duration : 0,
+        note: note || `${draftMood} check-in`
+      });
+      if (state.moodEntries.length > 21) state.moodEntries.shift();
+
+      document.getElementById('mood-note-input').value = '';
+      persistSpace();
+      renderMoodTracker();
+      renderHomeAndProgress();
+      showToast('Mood & stress check-in saved');
+    }
+
+    function renderMoodTracker() {
+      if (!state) return;
+      const entries = state.moodEntries;
+      const chart = document.getElementById('mood-sleep-chart');
+      const corrEl = document.getElementById('ai-mood-correlation');
+      const listEl = document.getElementById('mood-history-list');
+
+      if (!entries.length) {
+        chart.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-[#8FA3C8]">No mood or stress check-ins logged yet</div>`;
+        corrEl.textContent = 'No mood or stress entries recorded yet. Log check-ins to examine relationships between stress, mood, and sleep patterns.';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const slice = entries.slice(-7);
+      chart.innerHTML = slice.map(item => {
+        const stressPct = Math.max(12, Math.min(100, item.stress * 10));
+        const sleepPct = item.sleepDuration > 0 ? Math.max(15, Math.min(100, Math.round((item.sleepDuration / 9) * 100))) : 8;
+        return `
+          <div class="flex-1 flex flex-col items-center h-full justify-end">
+            <div class="w-full flex items-end justify-center gap-1 h-24">
+              <div title="Stress ${item.stress}/10" class="w-2.5 rounded-t-full bg-[#818CF8]" style="height:${stressPct}%"></div>
+              <div title="Sleep ${item.sleepDuration}h" class="w-2.5 rounded-t-full bg-[#38BDF8]" style="height:${sleepPct}%"></div>
+            </div>
+            <span class="text-[10px] text-[#8FA3C8] mt-1">${escapeHtml(item.day)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const avgStress = entries.reduce((a, b) => a + b.stress, 0) / entries.length;
+      const highStress = entries.filter(e => e.stress >= 7);
+      const latest = entries[entries.length - 1];
+
+      if (latest.stress >= 6) {
+        document.getElementById('ai-relax-pick-title').textContent = 'Physiological Sigh + Midnight Body Scan';
+        document.getElementById('ai-relax-pick-reason').textContent = `Recent stress is ${latest.stress}/10 — double-inhale sighs help lower tension.`;
+      } else {
+        document.getElementById('ai-relax-pick-title').textContent = '4-7-8 Calm Breathing';
+        document.getElementById('ai-relax-pick-reason').textContent = `Recent stress is ${latest.stress}/10 — steady rhythmic breathing supports rest.`;
+      }
+
+      const corrNotes = [`Average stress across ${entries.length} check-in(s) is ${avgStress.toFixed(1)}/10 (latest: ${latest.mood}).`];
+      if (highStress.length) {
+        const withSleep = highStress.filter(h => h.sleepDuration > 0);
+        if (withSleep.length) {
+          const avgHighStressSleep = (withSleep.reduce((a, b) => a + b.sleepDuration, 0) / withSleep.length).toFixed(1);
+          corrNotes.push(`High-stress check-ins (7+) averaged ${avgHighStressSleep}h sleep.`);
+        }
+      }
+      corrEl.textContent = corrNotes.join(' ');
+
+      const icons = { Calm: '🌊', Rested: '✨', Tired: '🌙', Anxious: '🌧️', Stressed: '⚡' };
+      listEl.innerHTML = [...entries].reverse().slice(0, 6).map(e => `
+        <div class="rounded-2xl bg-[#0E152B] border border-[#60A5FA]/15 p-3 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="text-base">${icons[e.mood] || '🌙'}</span>
+            <div>
+              <p class="font-display text-xs font-bold text-[#E6EEFF]">${escapeHtml(e.mood)} <span class="text-[10px] font-normal text-[#8FA3C8]">• ${escapeHtml(e.day)}</span></p>
+              <p class="text-[11px] text-[#8FA3C8]">${escapeHtml(e.note)}</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-[#182447] text-[#93C5FD] text-[10px] font-bold">Stress ${e.stress}/10</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 11. HYDRATION, ESCAPING & BOOTSTRAP
+    // =========================================================================
+    function syncAllModulesFromState() {
+      if (!state) return;
+      document.getElementById('input-sleep-time').value = state.reminders.bedtime || '';
+      document.getElementById('input-wake-time').value = state.reminders.waketime || '';
+
+      renderHomeAndProgress();
+      renderTrackerSection();
+      updateTrackerDialPreview();
+      renderNlpChat();
+      renderSleepDiary();
+      renderMeditationsList();
+      renderAmbientSoundsList();
+      renderMoodTracker();
+      lucide.createIcons();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLiveClock();
+      setInterval(updateLiveClock, 30000);
+
+      renderMeditationsList();
+      renderAmbientSoundsList();
+      const savedSpaceId = localStorage.getItem(ACTIVE_SPACE_KEY);
+      if (savedSpaceId) {
+        const loaded = loadSpaceState(savedSpaceId);
+        enterSpace(savedSpaceId, loaded);
+      } else {
+        // Default unpopulated state starts at onboarding / email registration
+        document.getElementById('onboarding-screen').classList.remove('hidden');
+        renderHomeAndProgress();
+        renderTrackerSection();
+        renderNlpChat();
+        renderSleepDiary();
+        renderMoodTracker();
+      }
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
